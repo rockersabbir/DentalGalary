@@ -1,0 +1,70 @@
+﻿@model IEnumerable<DG.Web.Models.AdviceConfigurationModel>
+@{
+    ViewBag.Title = "Advice Config";
+}
+<section class="content-header page-toolbar">
+    <h1>Advice Options</h1>
+    <div class="page-toolbar-actions">
+        <a href="@Url.Action("Add")" class="btn btn-success"><i class="fa fa-plus"></i> Add Advice</a>
+    </div>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Advice Options</h3>
+                </div>
+                <div class="box-body">
+                    <table class="table table-bordered table-striped table-condensed">
+                        <thead>
+                            <tr class="bg-success">
+                                <th>#</th>
+                                <th>Advice</th>
+                                <th>Display Order</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{ int sn = 1; }
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@(sn++)</td>
+                                    <td>@item.Name</td>
+                                    <td>@item.DisplayOrder</td>
+                                    <td>@(item.IsActive ? "Active" : "Inactive")</td>
+                                    <td>
+                                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-xs btn-warning">Edit</a>
+                                        <a href="#" class="btn btn-xs btn-danger" onclick="deleteItem(@item.Id)">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery-confirm")
+    <script type="text/javascript">
+        function deleteItem(id) {
+            $.confirm({
+                title: 'Delete?',
+                content: 'Delete this advice?',
+                buttons: {
+                    confirm: function () {
+                        $.post('@Url.Action("Delete")', { id: id }, function (res) {
+                            if (res && res.msg === 'success') { location.reload(); }
+                            else { alert('Delete failed.'); }
+                        });
+                    },
+                    cancel: function () { }
+                }
+            });
+        }
+    </script>
+}

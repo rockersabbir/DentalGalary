@@ -1,0 +1,228 @@
+﻿@using System.Linq
+@model DG.Web.Models.DentalPatientOperationModel
+@{
+    Layout = null;
+    var clinicName = Model.Branch != null && !string.IsNullOrEmpty(Model.Branch.Name)
+        ? Model.Branch.Name
+        : (Model.Clinic != null && !string.IsNullOrEmpty(Model.Clinic.Name) ? Model.Clinic.Name : ProjectGlobalProperties.ProjectTitle);
+    var clinicAddress = Model.Branch != null ? Model.Branch.Address : (Model.Clinic != null ? Model.Clinic.Address : "");
+    var clinicPhone = Model.Branch != null ? Model.Branch.Phone : (Model.Clinic != null ? Model.Clinic.Phone : "");
+    var questions = Model.SyndromeResponseList != null ? Model.SyndromeResponseList.Where(x => x.IsQuestionType).ToList() : new List<DG.Web.Models.DentalSyndromeResponseModel>();
+    var keywords = Model.SyndromeResponseList != null ? Model.SyndromeResponseList.Where(x => !x.IsQuestionType).ToList() : new List<DG.Web.Models.DentalSyndromeResponseModel>();
+    var items = Model.ItemCollection != null ? Model.ItemCollection.OrderBy(x => x.ItemDate).ThenBy(x => x.Id).ToList() : new List<DG.Entities.DentalPatientOperationItem>();
+}
+@using DG.Web
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Examination @Model.SerialNumber</title>
+    <style type="text/css">
+        @@page {
+            size: A4;
+            margin: 12mm;
+        }
+        @@media print {
+            .no-print { display: none !important; }
+            thead { display: table-header-group; }
+            tr { page-break-inside: avoid; }
+        }
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 11px;
+            color: #000;
+            margin: 8px;
+        }
+        .print-bar { margin-bottom: 10px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #333; padding: 4px 6px; vertical-align: top; }
+        .no-border td { border: none; padding: 2px 4px; }
+        .header-name { font-size: 18px; font-weight: bold; }
+        .header-sub { font-size: 11px; }
+        .section-title { font-weight: bold; font-size: 13px; text-align: center; background: #eee; }
+        .page-break { page-break-after: always; }
+        .logo { max-height: 60px; }
+        .field-label { font-weight: bold; width: 140px; }
+        .clinical-box { min-height: 40px; }
+        .tooth-chart-placeholder {
+            border: 1px dashed #999;
+            min-height: 90px;
+            text-align: center;
+            color: #777;
+            padding: 20px;
+            margin-top: 8px;
+        }
+        .yesno { width: 40px; text-align: center; }
+    </style>
+    <script type="text/javascript">
+        function printpost() {
+            window.print();
+        }
+    </script>
+</head>
+<body>
+    <div class="print-bar no-print">
+        <button type="button" onclick="printpost()">Print</button>
+    </div>
+    <script type="text/javascript">
+        window.addEventListener('load', function () {
+            setTimeout(printpost, 500);
+        });
+    </script>
+
+    <div class="page-break">
+        <table class="no-border">
+            <tr>
+                <td width="25%">
+                    <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" class="logo" alt="Code Creation" />
+                </td>
+                <td width="50%" style="text-align:center;">
+                    <div class="header-name">@clinicName</div>
+                    <div class="header-sub">@clinicAddress</div>
+                    <div class="header-sub">@clinicPhone</div>
+                    <div class="header-sub" style="margin-top:6px;font-weight:bold;text-decoration:underline;">PATIENT EXAMINATION FORM</div>
+                </td>
+                <td width="25%" style="text-align:right;">
+                    <strong>Serial No:</strong> @Model.SerialNumber<br />
+                    <strong>Date:</strong> @Model.OperationDate.ToString("dd-MMM-yyyy")
+                </td>
+            </tr>
+        </table>
+
+        <table style="margin-top:8px;">
+            <tr>
+                <td class="field-label">Patient Name</td>
+                <td>@(Model.Patient != null ? Model.Patient.Name : "")</td>
+                <td class="field-label">Age</td>
+                <td>@(Model.Patient != null ? Model.Patient.Age.ToString() : "")</td>
+                <td class="field-label">Sex</td>
+                <td>@(Model.Patient != null ? Model.Patient.Gender : "")</td>
+            </tr>
+            <tr>
+                <td class="field-label">Contact Number</td>
+                <td>@(Model.Patient != null ? Model.Patient.ContactNumber : "")</td>
+                <td class="field-label">Occupation</td>
+                <td colspan="3">@(Model.Patient != null ? Model.Patient.Occupation : "")</td>
+            </tr>
+            <tr>
+                <td class="field-label">Address</td>
+                <td>@(Model.Patient != null ? Model.Patient.Address : "")</td>
+                <td class="field-label">Employer</td>
+                <td colspan="3">@(Model.Patient != null ? Model.Patient.Employer : "")</td>
+            </tr>
+            <tr>
+                <td class="field-label">Parent's Name</td>
+                <td colspan="5">@(Model.Patient != null ? Model.Patient.ParentName : "")</td>
+            </tr>
+        </table>
+
+        <table style="margin-top:8px;">
+            <tr>
+                <td class="section-title" colspan="3">Medical History</td>
+                <td class="section-title" colspan="3">Medical Conditions</td>
+            </tr>
+            <tr>
+                <th>Question</th>
+                <th class="yesno">No</th>
+                <th class="yesno">Yes</th>
+                <th>Condition</th>
+                <th class="yesno">No</th>
+                <th class="yesno">Yes</th>
+            </tr>
+            @{
+                var maxRows = Math.Max(questions.Count, keywords.Count);
+            }
+            @for (int i = 0; i < maxRows; i++)
+            {
+                var q = i < questions.Count ? questions[i] : null;
+                var k = i < keywords.Count ? keywords[i] : null;
+                <tr>
+                    <td>@(q != null ? q.SyndromeName : "")</td>
+                    <td class="yesno">@(q != null && q.Response == false ? "X" : "")</td>
+                    <td class="yesno">@(q != null && q.Response == true ? "X" : "")</td>
+                    <td>@(k != null ? k.SyndromeName : "")</td>
+                    <td class="yesno">@(k != null && k.Response == false ? "X" : "")</td>
+                    <td class="yesno">@(k != null && k.Response == true ? "X" : "")</td>
+                </tr>
+            }
+        </table>
+
+        <table style="margin-top:8px;">
+            <tr>
+                <td class="field-label">Chief Complaint</td>
+                <td class="clinical-box">@Model.ChiefComplaint</td>
+            </tr>
+            <tr>
+                <td class="field-label">Investigation</td>
+                <td class="clinical-box">@Model.Investigation</td>
+            </tr>
+            <tr>
+                <td class="field-label">Diagnosis</td>
+                <td class="clinical-box">@Model.Diagnosis</td>
+            </tr>
+            <tr>
+                <td class="field-label">Treatment</td>
+                <td class="clinical-box">@Model.Treatment</td>
+            </tr>
+        </table>
+        <div class="tooth-chart-placeholder">Dental tooth chart can be added here.</div>
+    </div>
+
+    <div>
+        <table class="no-border">
+            <tr>
+                <td width="25%">
+                    <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" class="logo" alt="Code Creation" />
+                </td>
+                <td width="50%" style="text-align:center;">
+                    <div class="header-name">@clinicName</div>
+                    <div class="header-sub">@clinicAddress</div>
+                    <div class="header-sub" style="font-weight:bold;margin-top:6px;text-decoration:underline;">TREATMENT / PAYMENT HISTORY</div>
+                </td>
+                <td width="25%" style="text-align:right;">
+                    <strong>Serial No:</strong> @Model.SerialNumber<br />
+                    <strong>Patient:</strong> @(Model.Patient != null ? Model.Patient.Name : "")
+                </td>
+            </tr>
+        </table>
+        <table style="margin-top:8px;">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Treatment Record</th>
+                    <th>Amount</th>
+                    <th>Paid</th>
+                    <th>Due</th>
+                    <th>Patient Signature</th>
+                    <th>Doctor Signature</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in items)
+                {
+                    <tr>
+                        <td>@(item.ItemDate.HasValue ? item.ItemDate.Value.ToString("dd-MMM-yyyy") : "")</td>
+                        <td>@item.TreatmentRecord</td>
+                        <td style="text-align:right;">@item.Amount.ToString("N2")</td>
+                        <td style="text-align:right;">@item.Paid.ToString("N2")</td>
+                        <td style="text-align:right;">@item.Due.ToString("N2")</td>
+                        <td>@item.PatientSignature</td>
+                        <td>@item.DoctorSignature</td>
+                    </tr>
+                }
+                @for (int blank = items.Count; blank < 12; blank++)
+                {
+                    <tr>
+                        <td style="height:22px;"></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

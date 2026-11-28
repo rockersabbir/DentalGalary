@@ -1,0 +1,97 @@
+@using System.Linq
+@model DG.Web.Models.PrescriptionModel
+@{
+    ViewBag.Title = "Prescription Details";
+    var medicines = Model.MedicineList != null ? Model.MedicineList.Where(x => !x.IsDeleted).OrderBy(x => x.DisplayOrder).ToList() : new System.Collections.Generic.List<DG.Entities.PrescriptionMedicine>();
+    var advices = Model.AdviceCollection != null ? Model.AdviceCollection.Where(x => !x.IsDeleted).OrderBy(x => x.DisplayOrder).ToList() : new System.Collections.Generic.List<DG.Entities.PrescriptionAdvice>();
+}
+<section class="content-header page-toolbar">
+    <h1>Prescription @Model.SerialNumber</h1>
+    <div class="page-toolbar-actions">
+        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning"><i class="fa fa-pencil"></i> Edit</a>
+        <a href="@Url.Action("Print", new { id = Model.Id })" target="_blank" rel="noopener" class="btn btn-primary"><i class="fa fa-print"></i> Print</a>
+        <a href="@Url.Action("Index")" class="btn btn-default">Back to List</a>
+    </div>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Prescription Details</h3>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="dl-horizontal">
+                                <dt>Serial Number</dt>
+                                <dd>@Model.SerialNumber</dd>
+                                <dt>Patient</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Name : "")</dd>
+                                <dt>Age / Sex</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Age + " / " + Model.Patient.Gender : "")</dd>
+                                <dt>Contact</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.ContactNumber : "")</dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="dl-horizontal">
+                                <dt>Date</dt>
+                                <dd>@Model.PrescriptionDate.ToString("dd-MMM-yyyy")</dd>
+                                <dt>Clinic</dt>
+                                <dd>@(Model.Branch != null ? Model.Branch.Name : "")</dd>
+                                <dt>Notes</dt>
+                                <dd>@Model.Notes</dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <h4>Medicines</h4>
+                    <table class="table table-bordered table-condensed">
+                        <thead>
+                            <tr>
+                                <th>Medicine</th>
+                                <th>Morning + Noon + Night</th>
+                                <th>Days</th>
+                                <th>When</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (medicines.Any())
+                            {
+                                foreach (var med in medicines)
+                                {
+                                    <tr>
+                                        <td>
+                                            @med.MedicineNameSnapshot
+                                            @if (!string.IsNullOrEmpty(med.StrengthSnapshot))
+                                            {
+                                                <span> @med.StrengthSnapshot</span>
+                                            }
+                                        </td>
+                                        <td>@med.DoseText</td>
+                                        <td>@med.DurationDays</td>
+                                        <td>@med.Instruction</td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr><td colspan="4" class="text-muted">No medicines.</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                    @if (advices.Any() || !string.IsNullOrEmpty(Model.Notes))
+                    {
+                        <h4>Advice</h4>
+                        <ul>
+                            @foreach (var advice in advices)
+                            {
+                                <li>@advice.AdviceTextSnapshot</li>
+                            }
+                        </ul>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

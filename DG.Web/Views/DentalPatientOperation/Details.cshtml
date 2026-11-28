@@ -1,0 +1,191 @@
+﻿@using System.Linq
+@model DG.Web.Models.DentalPatientOperationModel
+@{
+    ViewBag.Title = "Dental Patient Operation Details";
+    var questions = Model.SyndromeResponseList != null ? Model.SyndromeResponseList.Where(x => x.IsQuestionType).ToList() : null;
+    var keywords = Model.SyndromeResponseList != null ? Model.SyndromeResponseList.Where(x => !x.IsQuestionType).ToList() : null;
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Dental Patient Operation Details</h3>
+                    <div class="box-tools pull-right">
+                        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-box-tool-custom" title="Edit"><i class="fa fa-pencil"></i></a>
+                        <a href="@Url.Action("Print", new { id = Model.Id })" target="_blank" rel="noopener" class="btn btn-box-tool-custom" title="Print"><i class="fa fa-print"></i></a>
+                        <a href="@Url.Action("Index")" class="btn btn-box-tool"><i class="fa fa-times"></i></a>
+                    </div>
+                </div>
+                <div class="box-body">
+                    @if (TempData["AttachmentWarning"] != null)
+                    {
+                        <div class="alert alert-warning">@TempData["AttachmentWarning"]</div>
+                    }
+                    <p>
+                        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-warning btn-sm"><i class="fa fa-pencil"></i> Edit</a>
+                        <a href="@Url.Action("Print", new { id = Model.Id })" target="_blank" rel="noopener" class="btn btn-primary btn-sm"><i class="fa fa-print"></i> Print</a>
+                        <a href="@Url.Action("Add", "Prescription", new { patientId = Model.PatientId, operationId = Model.Id })" class="btn btn-success btn-sm"><i class="fa fa-file-text-o"></i> Prescription</a>
+                        <a href="@Url.Action("Index")" class="btn btn-default btn-sm">Back to List</a>
+                    </p>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="dl-horizontal">
+                                <dt>Serial Number</dt>
+                                <dd>@Model.SerialNumber</dd>
+                                <dt>Patient</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Name : "")</dd>
+                                <dt>Patient ID</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.PatientCode : "")</dd>
+                                <dt>Age / Sex</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Age + " / " + Model.Patient.Gender : "")</dd>
+                                <dt>Contact</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.ContactNumber : "")</dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="dl-horizontal">
+                                <dt>Date</dt>
+                                <dd>@Model.OperationDate.ToString("dd-MMM-yyyy")</dd>
+                                <dt>Occupation</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Occupation : "")</dd>
+                                <dt>Address</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Address : "")</dd>
+                                <dt>Employer</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.Employer : "")</dd>
+                                <dt>Parent's Name</dt>
+                                <dd>@(Model.Patient != null ? Model.Patient.ParentName : "")</dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <table class="table table-bordered table-condensed">
+                                <thead>
+                                    <tr class="bg-info"><th colspan="2" class="text-center">Medical History (Questions)</th></tr>
+                                    <tr><th>Question</th><th width="80">Response</th></tr>
+                                </thead>
+                                <tbody>
+                                    @if (questions != null)
+                                    {
+                                        foreach (var item in questions)
+                                        {
+                                            <tr>
+                                                <td>@item.SyndromeName</td>
+                                                <td>@(item.Response == true ? "Yes" : item.Response == false ? "No" : "")</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-md-6">
+                            <table class="table table-bordered table-condensed">
+                                <thead>
+                                    <tr class="bg-info"><th colspan="2" class="text-center">Medical History (Conditions)</th></tr>
+                                    <tr><th>Medical Condition</th><th width="80">Response</th></tr>
+                                </thead>
+                                <tbody>
+                                    @if (keywords != null)
+                                    {
+                                        foreach (var item in keywords)
+                                        {
+                                            <tr>
+                                                <td>@item.SyndromeName</td>
+                                                <td>@(item.Response == true ? "Yes" : item.Response == false ? "No" : "")</td>
+                                            </tr>
+                                        }
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <dl class="dl-horizontal">
+                                <dt>Chief Complaint</dt>
+                                <dd>@Model.ChiefComplaint</dd>
+                                <dt>Investigation</dt>
+                                <dd>@Model.Investigation</dd>
+                            </dl>
+                        </div>
+                        <div class="col-md-6">
+                            <dl class="dl-horizontal">
+                                <dt>Diagnosis</dt>
+                                <dd>@Model.Diagnosis</dd>
+                                <dt>Treatment</dt>
+                                <dd>@Model.Treatment</dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <table class="table table-bordered table-striped table-condensed">
+                        <thead>
+                            <tr class="alert alert-success"><th colspan="8" class="text-center">Treatment / Payment History</th></tr>
+                            <tr>
+                                <th>Date</th>
+                                <th>Treatment Record</th>
+                                <th class="text-right">Amount</th>
+                                <th class="text-right">Paid</th>
+                                <th class="text-right">Due</th>
+                                <th>Patient Sign.</th>
+                                <th>Doctor Sign.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.ItemCollection != null)
+                            {
+                                foreach (var item in Model.ItemCollection.OrderBy(x => x.ItemDate).ThenBy(x => x.Id))
+                                {
+                                    <tr>
+                                        <td>@(item.ItemDate.HasValue ? item.ItemDate.Value.ToString("dd-MMM-yyyy") : "")</td>
+                                        <td>@item.TreatmentRecord</td>
+                                        <td class="text-right">@item.Amount.ToString("N2")</td>
+                                        <td class="text-right">@item.Paid.ToString("N2")</td>
+                                        <td class="text-right">@item.Due.ToString("N2")</td>
+                                        <td>@item.PatientSignature</td>
+                                        <td>@item.DoctorSignature</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                    <h4>Attachments</h4>
+                    <div class="row">
+                        @if (Model.ExistingFiles != null && Model.ExistingFiles.Any())
+                        {
+                            foreach (var file in Model.ExistingFiles)
+                            {
+                                <div class="col-md-3" style="margin-bottom:15px;">
+                                    <div class="thumbnail">
+                                        @if (DG.Web.Models.DentalPatientOperationModel.IsImageAttachment(file))
+                                        {
+                                            <a href="@file.FileLocation" target="_blank">
+                                                <img src="@file.FileLocation" alt="@file.OrginalFileName" style="height:140px;width:100%;object-fit:cover;" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@file.FileLocation" target="_blank" class="text-center" style="display:block;padding:30px 10px;">
+                                                <i class="fa fa-file-pdf-o fa-3x text-danger"></i>
+                                            </a>
+                                        }
+                                        <div class="caption text-center">
+                                            <small class="text-muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="@file.OrginalFileName">@file.OrginalFileName</small>
+                                            <a href="@file.FileLocation" target="_blank" class="btn btn-default btn-xs" style="margin-top:5px;">
+                                                <i class="fa fa-download"></i> Open
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-md-12"><p class="text-muted">No files uploaded.</p></div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

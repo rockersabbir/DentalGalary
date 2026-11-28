@@ -1,0 +1,29 @@
+﻿@using DG.Web.Models
+@* Chromeless layout for the POS terminal: no sidebar, no AdminLTE chrome, full viewport. *@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@ViewBag.Title | @ProjectGlobalProperties.ProjectTitle POS</title>
+    <link rel="icon" href="~/Content/img/Code Creation Logo Dp 012.jpg" type="image/gif" sizes="16x16">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+
+    @Styles.Render("~/Content/bootstrap")
+    @Styles.Render("~/Content/font-awesome")
+    @Styles.Render("~/Content/Select2")
+    @Styles.Render("~/Content/jquery-confirm")
+    @Styles.Render("~/Content/pos")
+</head>
+<body class="pos-body">
+
+    @RenderBody()
+
+    @Scripts.Render("~/bundles/theme-jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/bundles/select2")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jquery-confirm")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

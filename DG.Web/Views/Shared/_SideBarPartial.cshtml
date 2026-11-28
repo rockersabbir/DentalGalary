@@ -1,0 +1,94 @@
+﻿<ul class="sidebar-menu" data-widget="tree">
+    <li>
+        <a href="@Url.Action("Index", "Home")">
+            <i class="fa fa-dashboard"></i> <span>Dashboard</span>
+        </a>
+    </li>
+
+    @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Configuration") || User.IsInRole("Dental_Patient_Operation"))
+    {
+        <li>
+            <a href="@Url.Action("Index", "Patient")">
+                <i class="fa fa-users"></i> <span>Patients</span>
+            </a>
+        </li>
+    }
+
+    @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Patient_Operation"))
+    {
+        <li class="treeview">
+            <a href="#">
+                <i class="fa fa-user-md"></i> <span>Operations</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                <li><a href="@Url.Action("Add", "DentalPatientOperation")"><i class="fa fa-plus-circle"></i> New Operation</a></li>
+                <li><a href="@Url.Action("Index", "DentalPatientOperation")"><i class="fa fa-list"></i> Operation List</a></li>
+            </ul>
+        </li>
+
+        <li class="treeview">
+            <a href="#">
+                <i class="fa fa-file-text-o"></i> <span>Prescriptions</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                <li><a href="@Url.Action("Add", "Prescription")"><i class="fa fa-plus-circle"></i> New Prescription</a></li>
+                <li><a href="@Url.Action("Index", "Prescription")"><i class="fa fa-list"></i> Prescription List</a></li>
+            </ul>
+        </li>
+    }
+
+    @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Configuration") || User.IsInRole("Dental_Patient_Operation"))
+    {
+        <li class="treeview">
+            <a href="#">
+                <i class="fa fa-credit-card"></i> <span>Expenses</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                <li><a href="@Url.Action("Add", "Expense")"><i class="fa fa-plus-circle"></i> Add Expense</a></li>
+                <li><a href="@Url.Action("Index", "Expense")"><i class="fa fa-list"></i> Expense List</a></li>
+            </ul>
+        </li>
+    }
+
+    @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Configuration") || User.IsInRole("User_Configuration") || User.IsInRole("Role_Configuration"))
+    {
+        <li class="treeview">
+            <a href="#">
+                <i class="fa fa-cogs"></i> <span>Settings</span>
+                <span class="pull-right-container">
+                    <i class="fa fa-angle-left pull-right"></i>
+                </span>
+            </a>
+            <ul class="treeview-menu">
+                @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Configuration"))
+                {
+                    <li><a href="@Url.Action("Index", "MedicineConfiguration")"><i class="fa fa-medkit"></i> Medicine Config</a></li>
+                    <li><a href="@Url.Action("Index", "AdviceConfiguration")"><i class="fa fa-commenting"></i> Advice Config</a></li>
+                    <li><a href="@Url.Action("Index", "PatientSyndromeConfiguration")"><i class="fa fa-stethoscope"></i> Syndrome Config</a></li>
+                    <li><a href="@Url.Action("Index", "ExpenseCategory")"><i class="fa fa-tags"></i> Expense Config</a></li>
+                }
+                @if (User.IsInRole("Global_SupAdmin"))
+                {
+                    <li><a href="@Url.Action("Index", "Branch")"><i class="fa fa-hospital-o"></i> Clinics</a></li>
+                }
+                @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("User_Configuration"))
+                {
+                    <li><a href="@Url.Action("Index", "User")"><i class="fa fa-user"></i> Users</a></li>
+                }
+                @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Role_Configuration"))
+                {
+                    <li><a href="@Url.Action("Roles", "User")"><i class="fa fa-lock"></i> Roles</a></li>
+                }
+            </ul>
+        </li>
+    }
+</ul>

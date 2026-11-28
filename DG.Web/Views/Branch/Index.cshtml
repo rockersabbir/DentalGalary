@@ -1,0 +1,48 @@
+﻿@model IEnumerable<DG.Entities.Branch>
+@{
+    ViewBag.Title = "Clinics";
+}
+<section class="content-header page-toolbar">
+    <h1>Clinics</h1>
+    <div class="page-toolbar-actions">
+        <a href="@Url.Action("Add")" class="btn btn-success"><i class="fa fa-plus"></i> Add Clinic</a>
+    </div>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Clinics</h3>
+                </div>
+                <div class="box-body">
+                    <table class="table table-bordered table-striped table-condensed">
+                        <thead>
+                            <tr class="bg-success">
+                                <th>Name</th>
+                                <th>Address</th>
+                                <th>Phone</th>
+                                <th>Status</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Name</td>
+                                    <td>@item.Address</td>
+                                    <td>@item.Phone</td>
+                                    <td>@(item.IsActive ? "Active" : "Inactive")</td>
+                                    <td>
+                                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-xs btn-warning">Edit</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

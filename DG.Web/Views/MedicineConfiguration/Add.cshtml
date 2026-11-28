@@ -1,0 +1,26 @@
+﻿@model DG.Web.Models.MedicineConfigurationModel
+@{
+    ViewBag.Title = "Add Medicine";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Add Medicine</h3>
+                </div>
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="box-body">
+                        @Html.Partial("_MedicineForm", Model)
+                    </div>
+                    <div class="box-footer">
+                        <a href="@Url.Action("Index")" class="btn btn-danger btn-sm">Cancel</a>
+                        <button type="submit" class="btn btn-success pull-right btn-sm">Save</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

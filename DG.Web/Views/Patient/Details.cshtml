@@ -1,0 +1,47 @@
+﻿@model DG.Web.Models.PatientModel
+@{
+    ViewBag.Title = "Patient Details";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Patient Details</h3>
+                    <div class="box-tools pull-right">
+                        <a href="@Url.Action("Edit", new { id = Model.Id })" class="btn btn-box-tool-custom" title="Edit"><i class="fa fa-pencil"></i></a>
+                        <a href="@Url.Action("Index")" class="btn btn-box-tool"><i class="fa fa-times"></i></a>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <dl class="dl-horizontal">
+                        <dt>Patient ID</dt>
+                        <dd>@Model.PatientCode</dd>
+                        <dt>Name</dt>
+                        <dd>@Model.Name</dd>
+                        <dt>Age</dt>
+                        <dd>@Model.Age</dd>
+                        <dt>Date of Birth</dt>
+                        <dd>@(Model.DateOfBirth.HasValue ? Model.DateOfBirth.Value.ToString("dd-MMM-yyyy") : "")</dd>
+                        <dt>Gender</dt>
+                        <dd>@Model.Gender</dd>
+                        <dt>Contact Number</dt>
+                        <dd>@Model.ContactNumber</dd>
+                        <dt>Address</dt>
+                        <dd>@Model.Address</dd>
+                        <dt>Occupation</dt>
+                        <dd>@Model.Occupation</dd>
+                        <dt>Employer</dt>
+                        <dd>@Model.Employer</dd>
+                        <dt>Parent's Name</dt>
+                        <dd>@Model.ParentName</dd>
+                        <dt>Notes</dt>
+                        <dd>@Model.Notes</dd>
+                        <dt>Status</dt>
+                        <dd>@(Model.IsActive ? "Active" : "Inactive")</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

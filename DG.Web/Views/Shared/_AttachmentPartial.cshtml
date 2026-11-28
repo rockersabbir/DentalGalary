@@ -1,0 +1,21 @@
+﻿@using DG.Entities
+
+@{
+    var attachementFileTypeList = (List<AttachementFileType>)ViewData["AttachementFileTypeList"];
+}
+
+<div class="form-group">
+    @Html.Label("Attachment", null, new { @class = "col-md-4 control-label text-left" })
+    <div class="col-md-7">
+        <div class="input-group">
+            @Html.TextBox("AttachmentFiles.FileBase", null, new
+                                                {
+                                                    @class = "form-control",
+                                                    @type = "file",
+                                                    @multiple = "true",
+                                                    @accept = "application/msword, application/vnd.openxmlformats-officedocument.wordprocessingml.document, application/vnd.ms-powerpoint, application/vnd.openxmlformats-officedocument.presentationml.slideshow, application/vnd.openxmlformats-officedocument.presentationml.presentation,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel,text/plain, application/pdf,image/*"
+                                                })
+            <span class="input-group-addon add-on addon-xs text-danger" onclick="$('#AttachmentFiles_FileBase').val('')" title="clear"><i class="fa fa-eraser text-danger"></i></span>
+        </div>
+    </div>
+</div>

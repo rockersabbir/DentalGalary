@@ -1,0 +1,284 @@
+﻿@using System.Linq
+@using DG.Web.Models
+@model DG.Web.Models.DentalPatientOperationModel
+@if (BranchContext.IsSuperAdmin() && !BranchContext.GetFilterBranchId().HasValue)
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.BranchId, new { @class = "col-md-3 required-label control-label text-left" })
+                <div class="col-md-9">
+                    @Html.DropDownListFor(model => model.BranchId, new SelectList(new DG.Services.BranchService().GetActiveBranches(), "Id", "Name"), "-- Select Clinic --", new { @class = "form-control", @required = "required" })
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.PatientId, new { @class = "col-md-3 required-label control-label text-left" })
+            <div class="col-md-9">
+                @Html.DropDownListFor(model => model.PatientId, Model.PatientSelectLists, "-- Select Patient --", new { @class = "select2 form-control", @style = "width:100%;", @required = "required" })
+                @Html.ValidationMessageFor(model => model.PatientId)
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.OperationDate, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                <div class="input-group">
+                    @Html.TextBoxFor(model => model.OperationDate, "{0:dd-MMM-yyyy}", new { @class = "form-control myDatepicker", autocomplete = "off", @required = "required" })
+                    <span class="input-group-addon add-on myDatepickerIcon"><span class="glyphicon glyphicon-calendar"></span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.SerialNumber, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                @Html.TextBoxFor(model => model.SerialNumber, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <table class="table table-bordered table-condensed">
+            <thead>
+                <tr class="bg-info"><th colspan="3" class="text-center">Medical History (Questions)</th></tr>
+                <tr>
+                    <th>Question</th>
+                    <th width="70" class="text-center">No</th>
+                    <th width="70" class="text-center">Yes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.SyndromeResponseList != null)
+                {
+                    for (int i = 0; i < Model.SyndromeResponseList.Count; i++)
+                    {
+                        if (!Model.SyndromeResponseList[i].IsQuestionType)
+                        {
+                            continue;
+                        }
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].PatientSyndromeConfigurationId)
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].SyndromeName)
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].IsQuestionType)
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].DisplayOrder)
+                                @Model.SyndromeResponseList[i].SyndromeName
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="SyndromeResponseList[@i].Response" value="False" @(Model.SyndromeResponseList[i].Response == false ? "checked" : null) />
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="SyndromeResponseList[@i].Response" value="True" @(Model.SyndromeResponseList[i].Response == true ? "checked" : null) />
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-6">
+        <table class="table table-bordered table-condensed">
+            <thead>
+                <tr class="bg-info"><th colspan="3" class="text-center">Medical History (Conditions)</th></tr>
+                <tr>
+                    <th>Medical Condition</th>
+                    <th width="70" class="text-center">No</th>
+                    <th width="70" class="text-center">Yes</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.SyndromeResponseList != null)
+                {
+                    for (int i = 0; i < Model.SyndromeResponseList.Count; i++)
+                    {
+                        if (Model.SyndromeResponseList[i].IsQuestionType)
+                        {
+                            continue;
+                        }
+                        <tr>
+                            <td>
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].PatientSyndromeConfigurationId)
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].SyndromeName)
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].IsQuestionType)
+                                @Html.HiddenFor(m => m.SyndromeResponseList[i].DisplayOrder)
+                                @Model.SyndromeResponseList[i].SyndromeName
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="SyndromeResponseList[@i].Response" value="False" @(Model.SyndromeResponseList[i].Response == false ? "checked" : null) />
+                            </td>
+                            <td class="text-center">
+                                <input type="radio" name="SyndromeResponseList[@i].Response" value="True" @(Model.SyndromeResponseList[i].Response == true ? "checked" : null) />
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.ChiefComplaint, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                @Html.TextAreaFor(model => model.ChiefComplaint, new { @class = "form-control", rows = 3 })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Investigation, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                @Html.TextAreaFor(model => model.Investigation, new { @class = "form-control", rows = 3 })
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.Diagnosis, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                @Html.TextAreaFor(model => model.Diagnosis, new { @class = "form-control", rows = 3 })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Treatment, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                @Html.TextAreaFor(model => model.Treatment, new { @class = "form-control", rows = 3 })
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <table class="table table-bordered table-condensed table-striped">
+            <thead>
+                <tr>
+                    <td colspan="8" class="alert alert-success text-center">Treatment Records</td>
+                </tr>
+                <tr>
+                    <th>#</th>
+                    <th>Date</th>
+                    <th>Treatment Record</th>
+                    <th>Amount</th>
+                    <th>Paid</th>
+                    <th>Due</th>
+                    <th>Patient Signature</th>
+                    <th>Doctor Signature</th>
+                    <th width="2%"></th>
+                </tr>
+            </thead>
+            <tbody id="TreatmentItemTbody">
+                @if (Model.ItemList != null)
+                {
+                    for (int i = 0; i < Model.ItemList.Count; i++)
+                    {
+                        <tr>
+                            <td><label id="lblSerial">@(i + 1)</label></td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].ItemDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].TreatmentRecord, new { @class = "form-control" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].Amount, new { @class = "form-control amount-input", @onkeyup = "CalculateDue(this)" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].Paid, new { @class = "form-control paid-input", @onkeyup = "CalculateDue(this)" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].Due, new { @class = "form-control due-input", @readonly = "readonly" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].PatientSignature, new { @class = "form-control" })
+                            </td>
+                            <td>
+                                @Html.TextBoxFor(m => m.ItemList[i].DoctorSignature, new { @class = "form-control" })
+                            </td>
+                            <td class="text-center">
+                                @if (i > 0)
+                                {
+                                    <span onclick="removeTreatmentRow(this)" class="fa fa-times-circle text-danger" style="font-size: 22px;"></span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="8"></td>
+                    <td class="text-center"><span onclick="AddTreatmentRow()" class="fa fa-plus-circle text-primary" style="font-size: 22px;"></span></td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="box box-default" style="border-top-color:#3c8dbc;">
+            <div class="box-header with-border">
+                <h3 class="box-title">Attachments</h3>
+                <small class="text-muted">Images and PDF. Up to 20 files, 5 MB each.</small>
+            </div>
+            <div class="box-body">
+                <div class="form-group">
+                    <label class="col-md-2 control-label text-left">Upload files</label>
+                    <div class="col-md-10">
+                        <input type="file" name="UploadedFiles" id="UploadedFiles" multiple
+                               accept=".jpg,.jpeg,.png,.gif,.webp,.pdf,image/*,application/pdf"
+                               class="form-control" />
+                    </div>
+                </div>
+                <div class="row" id="attachmentPreview"></div>
+                @if (Model.Id > 0)
+                {
+                    <h5>Existing files</h5>
+                    <div id="existingAttachments" class="row" data-delete-url="@Url.Action("DeleteAttachment", "DentalPatientOperation")">
+                        @if (Model.ExistingFiles != null && Model.ExistingFiles.Any())
+                        {
+                            foreach (var file in Model.ExistingFiles)
+                            {
+                                <div class="col-md-3 attachment-card" id="attachment-card-@file.Id" style="margin-bottom:15px;">
+                                    <div class="thumbnail" style="position:relative;">
+                                        @if (DG.Web.Models.DentalPatientOperationModel.IsImageAttachment(file))
+                                        {
+                                            <a href="@file.FileLocation" target="_blank">
+                                                <img src="@file.FileLocation" alt="@file.OrginalFileName" style="height:140px;width:100%;object-fit:cover;" />
+                                            </a>
+                                        }
+                                        else
+                                        {
+                                            <a href="@file.FileLocation" target="_blank" class="text-center" style="display:block;padding:30px 10px;">
+                                                <i class="fa fa-file-pdf-o fa-3x text-danger"></i>
+                                                <div><small>@file.OrginalFileName</small></div>
+                                            </a>
+                                        }
+                                        <div class="caption text-center">
+                                            <small class="text-muted" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="@file.OrginalFileName">@file.OrginalFileName</small>
+                                            <button type="button" class="btn btn-danger btn-xs" onclick="deleteDentalAttachment(@file.Id)" style="margin-top:5px;">
+                                                <i class="fa fa-trash"></i> Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <div class="col-md-12"><p class="text-muted no-attachments">No files uploaded yet.</p></div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

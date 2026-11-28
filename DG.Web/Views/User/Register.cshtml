@@ -1,0 +1,249 @@
+﻿@model DG.Web.Models.UserRegisterModel
+@{
+    ViewBag.Title = "User Register";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">User Registration</h3>
+                    <div class="box-tools pull-right">
+                        <a href="@Url.Action("Index","User")" class="btn btn-box-tool-custom" title="Index"><i class="fa fa-times"></i></a>
+                    </div>
+                </div>
+                @using (Html.BeginForm("Register", "User", FormMethod.Post, new { @enctype = "multipart/form-data", @class = "form-horizontal", @id = "registrationForm" }))
+                {
+                    <div class="box-body">
+
+                        <div class="row">
+
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+                            @Html.HiddenFor(model => model.InitialUserName, new { @Value = "undefined" })
+                            @Html.HiddenFor(model => model.InitialEmail, new { @Value = "undefined" })
+                            <div class="col-sm-12">
+                                <div class="row">
+                                    <div class="col-md-6">
+
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.ImageFileBase, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                <img id="blah" src="@Url.Content("~/Content/img/no-image.jpg")" width="200px;" height="170px;" alt="your image" />
+                                                @Html.TextBoxFor(model => model.ImageFileBase, new { @class = "form-control-file", @type = "file", @accept = "image/*" })
+                                                @Html.ValidationMessageFor(model => model.ImageFileBase, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.Name, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.Name, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.Name, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.ShortName, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.ShortName, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.ShortName, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.Email, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.Email, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.Email, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.DepartmentId, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.DepartmentId, Model.Departments, "---Select---", new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.Department, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.DesignationId, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.DesignationId, Model.Designations, "---Select---", new { @class = "form-control input-sm", @required = true })
+                                                @Html.ValidationMessageFor(model => model.DesignationId, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.MobileNumber, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.MobileNumber, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.MobileNumber, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.BranchId, new { @class = "col-sm-4 control-label text-left required-label" })
+                                            <div class="col-md-6">
+                                                @if (Model.CanAssignBranch)
+                                                {
+                                                    @Html.DropDownListFor(model => model.BranchId, Model.Branches, "---Select Clinic---", new { @class = "form-control input-sm", @required = "required" })
+                                                }
+                                                else
+                                                {
+                                                    @Html.HiddenFor(model => model.BranchId)
+                                                    <p class="form-control-static">@Model.BranchName</p>
+                                                }
+                                                @Html.ValidationMessageFor(model => model.BranchId, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.RoleId, new { @class = "col-sm-4 control-label text-left required-label" })
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.RoleId, new SelectList(Model.Roles, "Id", "RoleName"), "---Select---", new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.RoleId, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.UserName, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.UserName, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.UserName, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.SuperVisorId, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.DropDownListFor(model => model.SuperVisorId, Model.SuperVisorSelectList, "---Select---", new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.SuperVisorId, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                    <div class="col-md-6">
+
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.Gender, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @{
+                                                    var genderList = new List<SelectListItem>();
+                                                    genderList.Add(new SelectListItem() { Text = "Male", Value = "Male" });
+                                                    genderList.Add(new SelectListItem() { Text = "Female", Value = "Female" });
+
+                                                }
+                                                @Html.DropDownListFor(model => model.Gender, new SelectList(genderList, "Value", "Text"), "---Select---", new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.Gender, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.Address, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextAreaFor(model => model.Address, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.Address, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.PermanentAddress, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextAreaFor(model => model.PermanentAddress, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.PermanentAddress, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.NidNo, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.NidNo, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.NidNo, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.FatherName, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.FatherName, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.FatherName, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.MotherName, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.MotherName, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.MotherName, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.SpouseName, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                @Html.TextBoxFor(model => model.SpouseName, new { @class = "form-control input-sm" })
+                                                @Html.ValidationMessageFor(model => model.SpouseName, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.BirthDate, new { @class = "col-md-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                <div class="input-group ">
+                                                    @Html.TextBoxFor(model => model.BirthDate, new { @class = "form-control  myDatepicker", autocomplete = "off", @Value = string.Format("{0:dd-MMM-yyyy}", string.Empty) })
+                                                    <span class="input-group-addon add-on addon-xs myDatepickerIcon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                                </div>
+                                                @Html.ValidationMessageFor(model => model.BirthDate)
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.JoiningDate, new { @class = "col-md-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                <div class="input-group ">
+                                                    @Html.TextBoxFor(model => model.JoiningDate, new { @class = "form-control  myDatepicker", autocomplete = "off", @Value = string.Format("{0:dd-MMM-yyyy}", string.Empty) })
+                                                    <span class="input-group-addon add-on addon-xs myDatepickerIcon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                                </div>
+                                                @Html.ValidationMessageFor(model => model.JoiningDate)
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="form-group row">
+                                            @Html.LabelFor(model => model.SignatureFileBase, new { @class = "col-sm-4 control-label text-left" })
+                                            <div class="col-md-6">
+                                                <img id="blah" src="@Url.Content("~/Content/img/sign.png")" width="200px;" height="100px;" alt="Signature" />
+                                                @Html.TextBoxFor(model => model.SignatureFileBase, new { @class = "form-control-file", @type = "file", @accept = "image/*" })
+                                                @Html.ValidationMessageFor(model => model.SignatureFileBase, null, new { @class = "control-label" })
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                            </div><!-- /.col -->
+
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <a href="@Url.Action("Index", "User")" class="btn btn-danger"><i class="fa fa-times-circle"></i> Cancel</a>
+                        <button class="btn btn-success pull-right"><i class="fa fa-save"></i> Save</button>
+                    </div>
+
+                }
+            </div>
+
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        function readURL(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function (e) {
+                    $(input).closest('div').find("[id='blah']").attr('src', e.target.result);
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        $(".form-control-file").change(function () {
+            readURL(this);
+        });
+
+    </script>
+}
+

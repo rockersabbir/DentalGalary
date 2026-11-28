@@ -1,0 +1,153 @@
+﻿@using DG.Web.Models
+@*@{
+    var authenticatedUser = AuthenticatedUser.GetUserFromIdentity();
+    }*@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@ViewBag.Title | @ProjectGlobalProperties.ProjectTitle</title>
+    <link rel="icon" href="~/Content/img/Code Creation Logo Dp 012.jpg" type="image/gif" sizes="16x16">
+    <!-- Tell the browser to be responsive to screen width -->
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <!-- Bootstrap 3.3.7 -->
+
+    @Styles.Render("~/Content/bootstrap")
+    <!-- Font Awesome -->
+    @Styles.Render("~/Content/font-awesome")
+    <!-- Ionicons -->
+    @Styles.Render("~/Content/ionicons")
+    <!-- jvectormap -->
+    <!-- Theme style -->
+    @Styles.Render("~/Content/_all-skins")
+
+    @Styles.Render("~/Content/AdminLTE")
+    @Styles.Render("~/Content/bootstrap-daterangepicker")
+    @Styles.Render("~/Content/bootstrap-datepicker")
+    @Styles.Render("~/Content/bootstrap-timepicker")
+    @Styles.Render("~/Content/jquery-confirm")
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/Content/Select2")
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css?family=Nunito:400,600,700|Source+Sans+Pro:300,400,600,700">
+</head>
+<body class="hold-transition skin-blue sidebar-mini dental-app">
+
+    <div class="wrapper">
+        @if (Request.IsAuthenticated)
+        {
+
+            var authenticatedUser = AuthenticatedUser.GetUserFromIdentity();
+
+            <header class="main-header">
+                <!-- Logo -->
+                <a href="@Url.Action("Index", "Home")" class="logo">
+                    <span class="logo-mini">
+                        <span class="dental-brand">
+                            <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" class="company-logo" alt="Code Creation" />
+                        </span>
+                    </span>
+                    <span class="logo-lg">
+                        <span class="dental-brand">
+                            <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" class="company-logo" alt="Code Creation" />
+                            <span class="brand-text">Code Creation<small>Dental Clinic</small></span>
+                        </span>
+                    </span>
+                </a>
+                <!-- Header Navbar: style can be found in header.less -->
+                <nav class="navbar navbar-static-top">
+                    <!-- Sidebar toggle button-->
+                    <a href="#" class="sidebar-toggle" data-toggle="push-menu" role="button">
+                        <span class="sr-only">Toggle navigation</span>
+                    </a>
+                    <!-- Navbar Right Menu -->
+                    <div class="navbar-custom-menu">
+                        @Html.Partial("_TopNavPartial")
+                    </div>
+                </nav>
+            </header>
+            <!-- Left side column. contains the logo and sidebar -->
+            <aside class="main-sidebar">
+                <!-- sidebar: style can be found in sidebar.less -->
+                <section class="sidebar">
+                    <!-- Sidebar user panel -->
+                    <div class="user-panel">
+                        <div class="pull-left image">
+                            <img src="@Url.Content(authenticatedUser.ImageLink)" class="img-circle" alt="User Image">
+                        </div>
+                        <div class="pull-left info">
+                            <p>@authenticatedUser.FullName</p>
+                            <a href="#"><i class="fa fa-circle text-success"></i> Online</a>
+                        </div>
+                    </div>
+                    <!-- search form -->
+                    @*<form action="#" method="get" class="sidebar-form">
+                            <div class="input-group">
+                                <input type="text" name="q" class="form-control" placeholder="Search...">
+                                <span class="input-group-btn">
+                                    <button type="submit" name="search" id="search-btn" class="btn btn-flat">
+                                        <i class="fa fa-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </form>*@
+                    <!-- /.search form -->
+                    <!-- sidebar menu: : style can be found in sidebar.less -->
+                    @Html.Partial("_SideBarPartial")
+                </section>
+                <!-- /.sidebar -->
+            </aside>
+            <!-- Content Wrapper. Contains page content -->
+            <div class="content-wrapper">
+                @RenderBody()
+            </div>
+            <!-- /.content-wrapper -->}
+        else
+        {
+            @RenderBody()
+        }
+
+        <footer class="main-footer">
+            <div class="pull-right hidden-xs">
+                <b>Version</b> @ProjectGlobalProperties.AppVersion | <small>Developed By: <a href="@ProjectGlobalProperties.DeveloperWebsite">@ProjectGlobalProperties.DeveloperName</a></small>
+            </div>
+            <strong>Copyright &copy; @ProjectGlobalProperties.DeploymentYear <a href="#">@ProjectGlobalProperties.CopyRightName</a></strong> All rights reserved.
+        </footer>
+
+        <div class="control-sidebar-bg"></div>
+    </div>
+    <!-- ./wrapper -->
+    <!-- jQuery 3 -->
+    @Scripts.Render("~/bundles/theme-jquery")
+
+    <!-- Bootstrap 3.3.7 -->
+    @Scripts.Render("~/bundles/bootstrap")
+
+    <!-- FastClick -->
+    @Scripts.Render("~/bundles/fastclick")
+    <!-- Select 2 -->
+    @Scripts.Render("~/bundles/select2")
+    <!-- AdminLTE App -->
+    @Scripts.Render("~/bundles/adminlte")
+
+    <!-- SlimScroll -->
+    @Scripts.Render("~/bundles/jquery-slimscroll")
+    @Scripts.Render("~/bundles/moment")
+
+    @Scripts.Render("~/bundles/jquery-confirm")
+
+    @RenderSection("scripts", required: false)
+    <!-- AdminLTE for demo purposes -->
+    @Scripts.Render("~/bundles/daterangepicker")
+    @Scripts.Render("~/bundles/bootstrap-datepicker")
+    @Scripts.Render("~/bundles/bootstrap-timepicker")
+    @Scripts.Render("~/bundles/demo")
+    @Scripts.Render("~/bundles/common")
+
+
+
+</body>
+</html>

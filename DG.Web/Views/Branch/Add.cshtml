@@ -1,0 +1,48 @@
+﻿@model DG.Web.Models.BranchModel
+@{
+    ViewBag.Title = "Add Clinic";
+}
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Add Clinic</h3>
+                </div>
+                @using (Html.BeginForm())
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="box-body">
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Name, new { @class = "control-label col-md-2 required-label" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(m => m.Name, new { @class = "form-control", @required = "required" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Address, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(m => m.Address, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Phone, new { @class = "control-label col-md-2" })
+                            <div class="col-md-6">
+                                @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-md-offset-2 col-md-6">
+                                <label>@Html.CheckBoxFor(m => m.IsActive) Active</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <a href="@Url.Action("Index")" class="btn btn-danger btn-sm">Cancel</a>
+                        <button type="submit" class="btn btn-success pull-right btn-sm">Save</button>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</section>

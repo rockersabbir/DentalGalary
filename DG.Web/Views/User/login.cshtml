@@ -1,0 +1,50 @@
+﻿@model DG.Web.Models.UserLoginModel
+@{
+    ViewBag.Title = "Log in";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>@ProjectGlobalProperties.CopyRightName | Log in</title>
+    <link rel="icon" href="~/Content/img/Code Creation Logo Dp 012.jpg" type="image/jpeg" sizes="16x16">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <link rel="stylesheet" href="~/Plugins/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="~/Content/font-awesome.min.css">
+    <link rel="stylesheet" href="~/Content/AdminLTE.min.css">
+    <link rel="stylesheet" href="~/Content/Site.css">
+    <link rel="stylesheet" href="~/Content/dental-theme.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap">
+    <script src="~/Plugins/jquery/dist/jquery.min.js"></script>
+</head>
+<body class="login-page dental-login">
+    <div class="login-box">
+        <div class="login-box-body">
+            <div class="dental-login-brand">
+                <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" alt="Code Creation" />
+                <h3>@ProjectGlobalProperties.CopyRightName</h3>
+                <p>Dental Clinic — Sign in to manage patients and treatments</p>
+            </div>
+            @using (Html.BeginForm("Login", "User", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                <div class="form-group has-feedback">
+                    @Html.TextBoxFor(model => model.UserName, new { @class = "form-control", @placeholder = "Username", @autocomplete = "off" })
+                    <span class="glyphicon glyphicon-user form-control-feedback"></span>
+                    @Html.ValidationMessageFor(model => model.UserName)
+                </div>
+                <div class="form-group has-feedback">
+                    @Html.PasswordFor(model => model.Password, new { @class = "form-control", @placeholder = "Password", @autocomplete = "off" })
+                    <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+                    @Html.ValidationMessageFor(model => model.Password)
+                </div>
+                <button type="submit" class="btn btn-primary btn-block"><i class="fa fa-sign-in"></i> Sign in</button>
+            }
+        </div>
+    </div>
+    <script src="~/Plugins/bootstrap/dist/js/bootstrap.min.js"></script>
+</body>
+</html>

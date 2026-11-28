@@ -1,0 +1,52 @@
+﻿@model DG.Web.Models.DentalPatientOperationModel
+@{
+    ViewBag.Title = "Edit Dental Patient Operation";
+}
+@Styles.Render("~/Content/Select2")
+<div class="submit-progress hidden">
+    <i class="fa fa-2x fa-spinner fa-spin"></i>
+    <label>Please wait ...</label>
+</div>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            @using (Html.BeginForm("Edit", "DentalPatientOperation", FormMethod.Post, new { @class = "form-horizontal", id = "dentalOperationForm", enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+                @Html.HiddenFor(m => m.Id)
+                @Html.HiddenFor(m => m.SerialNumber)
+                @Html.ValidationSummary(true)
+                if (TempData["AttachmentWarning"] != null)
+                {
+                    <div class="alert alert-warning">@TempData["AttachmentWarning"]</div>
+                }
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Edit Dental Patient Operation</h3>
+                        <div class="box-tools pull-right">
+                            <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-box-tool"><i class="fa fa-times"></i></a>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        @Html.Partial("_OperationForm", Model)
+                    </div>
+                    <div class="box-footer">
+                        <a href="@Url.Action("Details", new { id = Model.Id })" class="btn btn-danger btn-sm"><i class="fa fa-times-circle"></i> Cancel</a>
+                        <button type="button" class="btn btn-success pull-right btn-sm btnSave" onclick="submitDentalOperation()"><i class="fa fa-save"></i> Save</button>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+@section Scripts {
+    @Scripts.Render("~/bundles/Select2")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/common")
+    @Scripts.Render("~/bundles/DentalPatientOperation")
+    <script type="text/javascript">
+        $(function () {
+            $(".select2").select2({ width: '100%' });
+        });
+    </script>
+}

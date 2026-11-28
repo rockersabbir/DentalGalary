@@ -1,0 +1,294 @@
+/* Dental clinic shell — teal / white, calm clinical look over AdminLTE */
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap');
+
+body.dental-app {
+    font-family: 'Nunito', 'Source Sans Pro', Helvetica, Arial, sans-serif;
+    background: #eef6f6;
+}
+
+.dental-app .wrapper,
+.dental-app .content-wrapper {
+    background: #eef6f6;
+}
+
+.dental-app .main-header .logo {
+    background: #0f766e !important;
+    color: #fff;
+    height: 50px;
+    line-height: 50px;
+    overflow: hidden;
+}
+.dental-app .main-header .logo:hover {
+    background: #0d9488 !important;
+}
+.dental-app .main-header .navbar {
+    background: linear-gradient(90deg, #0f766e 0%, #0e7490 100%) !important;
+    min-height: 50px;
+}
+.dental-app .main-header .sidebar-toggle {
+    color: #fff;
+    padding: 15px 15px;
+}
+.dental-app .main-header .sidebar-toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+}
+.dental-app .navbar-custom-menu > .nav > li > a {
+    color: #fff;
+    padding-top: 15px;
+    padding-bottom: 15px;
+}
+
+.dental-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    text-decoration: none;
+}
+.dental-brand .tooth {
+    width: 26px;
+    height: 26px;
+    fill: #fff;
+}
+.dental-brand .company-logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 4px;
+    padding: 1px;
+    vertical-align: middle;
+}
+.dental-brand .brand-text {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: 0.3px;
+    line-height: 1.1;
+    text-align: left;
+}
+.dental-brand .brand-text small {
+    display: block;
+    font-weight: 400;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+}
+.dental-app .logo-mini .dental-brand .brand-text {
+    display: none;
+}
+
+.dental-app .main-sidebar {
+    background: #134e4a !important;
+    padding-top: 50px;
+}
+.dental-app .sidebar-menu > li > a {
+    color: #d1fae5 !important;
+    border-left: 3px solid transparent;
+}
+.dental-app .sidebar-menu > li:hover > a,
+.dental-app .sidebar-menu > li.active > a,
+.dental-app .sidebar-menu > li.menu-open > a {
+    background: #0f766e !important;
+    color: #fff !important;
+    border-left-color: #5eead4;
+}
+.dental-app .sidebar-menu > li > .treeview-menu {
+    background: #0f3d3a;
+    margin: 0;
+    padding: 6px 0;
+}
+.dental-app .treeview-menu > li > a {
+    color: #99f6e4 !important;
+}
+.dental-app .treeview-menu > li > a:hover,
+.dental-app .treeview-menu > li.active > a {
+    color: #fff !important;
+}
+.dental-app .user-panel {
+    overflow: visible;
+    padding: 12px 10px;
+    min-height: 64px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.dental-app .user-panel > .info {
+    color: #ecfdf5;
+    line-height: 1.35;
+    padding-top: 2px;
+    left: 55px;
+}
+.dental-app .user-panel > .info > p {
+    margin: 0 0 2px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.dental-app .user-panel > .info > a {
+    color: #ecfdf5;
+    display: inline-block;
+}
+
+.dental-app .content-header h1 {
+    color: #134e4a;
+    font-weight: 700;
+}
+.dental-app .content-header h1 small {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.dental-app .box {
+    border: 1px solid #cce8e4;
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(15, 118, 110, 0.06);
+    overflow: hidden;
+}
+.dental-app .box.box-primary {
+    border-top: 3px solid #0d9488;
+}
+.dental-app .box-header.with-border {
+    border-top: none;
+    border-bottom: 1px solid #d9efeb;
+    background: #f6fffd;
+}
+.dental-app .btn-box-tool-custom {
+    color: #0f766e;
+    border-color: #0f766e;
+}
+
+.dental-app .table > thead > tr.bg-success,
+.dental-app .table > thead > tr {
+    background: #ccfbf1 !important;
+    color: #134e4a;
+}
+.dental-app .table-bordered,
+.dental-app .table-bordered > thead > tr > th,
+.dental-app .table-bordered > tbody > tr > td {
+    border-color: #d1e8e4;
+}
+
+.dental-app .btn-success,
+.dental-app .btn-primary {
+    background: #0d9488;
+    border-color: #0f766e;
+}
+.dental-app .btn-success:hover,
+.dental-app .btn-primary:hover {
+    background: #0f766e;
+    border-color: #115e59;
+}
+.dental-app .btn-warning {
+    background: #d97706;
+    border-color: #b45309;
+}
+
+.dental-app .pagination > .active > a,
+.dental-app .pagination > .active > span {
+    background: #0d9488;
+    border-color: #0d9488;
+}
+
+.dental-app .small-box {
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(15, 118, 110, 0.12);
+}
+.dental-app .small-box.bg-aqua { background: #0e7490 !important; }
+.dental-app .small-box.bg-green { background: #0d9488 !important; }
+.dental-app .small-box.bg-yellow { background: #0f766e !important; }
+.dental-app .small-box.bg-teal { background: #155e75 !important; }
+.dental-app .small-box.bg-red { background: #be185d !important; }
+
+.dental-app .info-box {
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(15, 118, 110, 0.08);
+}
+.dental-app .info-box-icon.bg-blue { background: #0e7490 !important; }
+.dental-app .info-box-icon.bg-green { background: #0d9488 !important; }
+.dental-app .info-box-icon.bg-orange { background: #ea580c !important; }
+
+.dental-clinic-banner {
+    background: linear-gradient(120deg, #0f766e 0%, #0e7490 55%, #155e75 100%);
+    color: #fff;
+    border-radius: 12px;
+    padding: 18px 22px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+.dental-clinic-banner h2 {
+    margin: 0 0 4px 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+.dental-clinic-banner p {
+    margin: 0;
+    opacity: 0.9;
+}
+.dental-clinic-banner .banner-icon {
+    font-size: 42px;
+    opacity: 0.35;
+}
+
+.dental-app .main-footer {
+    background: #f8fffe;
+    border-top: 1px solid #cce8e4;
+    color: #134e4a;
+}
+
+.dental-app .form-control:focus,
+.dental-app .select2-container--default .select2-selection--single:focus {
+    border-color: #14b8a6;
+    box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.2);
+}
+
+.login-page.dental-login {
+    background: linear-gradient(160deg, #0f766e 0%, #115e59 40%, #0e7490 100%);
+    min-height: 100vh;
+}
+.dental-login .login-box {
+    margin: 8% auto !important;
+}
+.dental-login .login-box-body {
+    border-radius: 16px;
+    padding: 28px 28px 32px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+}
+.dental-login-brand {
+    text-align: center;
+    margin-bottom: 18px;
+    color: #0f766e;
+}
+.dental-login-brand img {
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    border-radius: 12px;
+    background: #fff;
+    padding: 4px;
+    box-shadow: 0 4px 12px rgba(15, 118, 110, 0.15);
+}
+.dental-login-brand h3 {
+    margin: 12px 0 0;
+    font-weight: 700;
+}
+.dental-login-brand p {
+    color: #64748b;
+    margin: 4px 0 0;
+}
+.dental-login .btn-primary {
+    background: #0d9488;
+    border-color: #0f766e;
+    border-radius: 6px;
+}
+
+.navbar-clinic-select {
+    background: rgba(255, 255, 255, 0.15);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.navbar-clinic-select option {
+    color: #134e4a;
+}

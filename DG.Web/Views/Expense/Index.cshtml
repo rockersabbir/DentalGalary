@@ -1,0 +1,71 @@
+﻿@model IEnumerable<DG.Web.Models.ExpenseModel>
+@{
+    ViewBag.Title = "Expenses";
+}
+<section class="content-header page-toolbar">
+    <h1>Expenses</h1>
+    <div class="page-toolbar-actions">
+        <a href="@Url.Action("Add")" class="btn btn-success"><i class="fa fa-plus"></i> Add Expense</a>
+    </div>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Expenses</h3>
+                </div>
+                <div class="box-body">
+                    <table class="table table-bordered table-striped table-condensed">
+                        <thead>
+                            <tr class="bg-success">
+                                <th>Date</th>
+                                <th>Clinic</th>
+                                <th>Category</th>
+                                <th class="text-right">Amount</th>
+                                <th>Remarks</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.ExpenseDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>@(item.Branch != null ? item.Branch.Name : "")</td>
+                                    <td>@(item.ExpenseCategory != null ? item.ExpenseCategory.Name : "")</td>
+                                    <td class="text-right">@item.Amount.ToString("N2")</td>
+                                    <td>@item.Remarks</td>
+                                    <td>
+                                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-xs btn-warning">Edit</a>
+                                        <a href="#" class="btn btn-xs btn-danger" onclick="deleteExpense(@item.Id)">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery-confirm")
+    <script type="text/javascript">
+        function deleteExpense(id) {
+            $.confirm({
+                title: 'Delete?',
+                content: 'Delete this expense?',
+                buttons: {
+                    confirm: function () {
+                        $.post('@Url.Action("Delete")', { id: id }, function (res) {
+                            if (res && res.msg === 'success') { location.reload(); }
+                            else { alert('Delete failed.'); }
+                        });
+                    },
+                    cancel: function () { }
+                }
+            });
+        }
+    </script>
+}

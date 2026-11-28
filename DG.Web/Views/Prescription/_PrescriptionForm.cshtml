@@ -1,0 +1,98 @@
+﻿@using DG.Web.Models
+@model DG.Web.Models.PrescriptionModel
+@if (BranchContext.IsSuperAdmin() && !BranchContext.GetFilterBranchId().HasValue)
+{
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                @Html.LabelFor(model => model.BranchId, new { @class = "col-md-3 required-label control-label text-left" })
+                <div class="col-md-9">
+                    @Html.DropDownListFor(model => model.BranchId, new SelectList(new DG.Services.BranchService().GetActiveBranches(), "Id", "Name"), "-- Select Clinic --", new { @class = "form-control", @required = "required" })
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.PatientId, new { @class = "col-md-3 required-label control-label text-left" })
+            <div class="col-md-9">
+                @Html.DropDownListFor(model => model.PatientId, Model.PatientSelectLists, "-- Select Patient --", new { @class = "select2 form-control", @style = "width:100%;", @required = "required" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.PrescriptionDate, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                <div class="input-group">
+                    @Html.TextBoxFor(model => model.PrescriptionDate, "{0:dd-MMM-yyyy}", new { @class = "form-control myDatepicker", autocomplete = "off", @required = "required" })
+                    <span class="input-group-addon add-on myDatepickerIcon"><span class="glyphicon glyphicon-calendar"></span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            @Html.LabelFor(model => model.SerialNumber, new { @class = "col-md-3 control-label text-left" })
+            <div class="col-md-9">
+                @Html.TextBoxFor(model => model.SerialNumber, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+        @Html.HiddenFor(m => m.DentalPatientOperationId)
+    </div>
+</div>
+
+<h4>Medicines <small>dose as morning + noon + night (e.g. 1 + 0 + 1)</small></h4>
+<table class="table table-bordered table-condensed" id="medicine-table">
+    <thead>
+        <tr class="bg-info">
+            <th>Medicine</th>
+            <th width="80" class="text-center">Morning</th>
+            <th width="80" class="text-center">Noon</th>
+            <th width="80" class="text-center">Night</th>
+            <th width="80" class="text-center">Days</th>
+            <th width="140">When</th>
+            <th width="40"></th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model.MedicineList != null)
+        {
+            for (int i = 0; i < Model.MedicineList.Count; i++)
+            {
+                <tr class="medicine-row">
+                    <td>
+                        @Html.DropDownListFor(m => m.MedicineList[i].MedicineConfigurationId, Model.MedicineSelectLists, "-- Select --", new { @class = "form-control medicine-select" })
+                    </td>
+                    <td>@Html.TextBoxFor(m => m.MedicineList[i].Morning, new { @class = "form-control", type = "number", step = "0.5", min = "0" })</td>
+                    <td>@Html.TextBoxFor(m => m.MedicineList[i].Noon, new { @class = "form-control", type = "number", step = "0.5", min = "0" })</td>
+                    <td>@Html.TextBoxFor(m => m.MedicineList[i].Night, new { @class = "form-control", type = "number", step = "0.5", min = "0" })</td>
+                    <td>@Html.TextBoxFor(m => m.MedicineList[i].DurationDays, new { @class = "form-control", type = "number", min = "0" })</td>
+                    <td>@Html.DropDownListFor(m => m.MedicineList[i].Instruction, Model.InstructionSelectLists, new { @class = "form-control" })</td>
+                    <td class="text-center"><button type="button" class="btn btn-xs btn-danger remove-medicine"><i class="fa fa-times"></i></button></td>
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+<p><button type="button" class="btn btn-default btn-sm" id="add-medicine"><i class="fa fa-plus"></i> Add medicine</button></p>
+
+<h4>Advice</h4>
+@if (Model.AdviceOptions != null)
+{
+    for (int i = 0; i < Model.AdviceOptions.Count; i++)
+    {
+        <div class="checkbox">
+            @Html.HiddenFor(m => m.AdviceOptions[i].AdviceConfigurationId)
+            @Html.HiddenFor(m => m.AdviceOptions[i].Name)
+            <label>
+                @Html.CheckBoxFor(m => m.AdviceOptions[i].Selected)
+                @Model.AdviceOptions[i].Name
+            </label>
+        </div>
+    }
+}
+<div class="form-group">
+    @Html.LabelFor(m => m.Notes, new { @class = "control-label" })
+    @Html.TextAreaFor(m => m.Notes, new { @class = "form-control", rows = 2, placeholder = "Extra advice / notes" })
+</div>

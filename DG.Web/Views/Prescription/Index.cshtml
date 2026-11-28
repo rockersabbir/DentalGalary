@@ -1,0 +1,74 @@
+﻿@using System.Linq
+@model IEnumerable<DG.Web.Models.PrescriptionModel>
+@{
+    ViewBag.Title = "Prescriptions";
+}
+<section class="content-header page-toolbar">
+    <h1>Prescriptions</h1>
+    <div class="page-toolbar-actions">
+        <a href="@Url.Action("Add")" class="btn btn-success"><i class="fa fa-plus"></i> New Prescription</a>
+    </div>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <h3 class="box-title">Prescriptions</h3>
+                </div>
+                <div class="box-body">
+                    <table class="table table-bordered table-striped table-condensed">
+                        <thead>
+                            <tr class="bg-success">
+                                <th>Serial</th>
+                                <th>Date</th>
+                                <th>Clinic</th>
+                                <th>Patient</th>
+                                <th>Medicines</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td><a href="@Url.Action("Details", new { id = item.Id })">@item.SerialNumber</a></td>
+                                    <td>@item.PrescriptionDate.ToString("dd-MMM-yyyy")</td>
+                                    <td>@(item.Branch != null ? item.Branch.Name : "")</td>
+                                    <td>@(item.Patient != null ? item.Patient.Name : "")</td>
+                                    <td>@(item.MedicineCollection != null ? item.MedicineCollection.Count(x => !x.IsDeleted) : 0)</td>
+                                    <td>
+                                        <a href="@Url.Action("Details", new { id = item.Id })" class="btn btn-xs btn-info">Details</a>
+                                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-xs btn-warning">Edit</a>
+                                        <a href="@Url.Action("Print", new { id = item.Id })" target="_blank" rel="noopener" class="btn btn-xs btn-default">Print</a>
+                                        <a href="#" class="btn btn-xs btn-danger" onclick="deleteItem(@item.Id)">Delete</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+@section Scripts {
+    @Scripts.Render("~/bundles/jquery-confirm")
+    <script type="text/javascript">
+        function deleteItem(id) {
+            $.confirm({
+                title: 'Delete?',
+                content: 'Delete this prescription?',
+                buttons: {
+                    confirm: function () {
+                        $.post('@Url.Action("Delete")', { id: id }, function (res) {
+                            if (res && res.msg === 'success') { location.reload(); }
+                            else { alert('Delete failed.'); }
+                        });
+                    },
+                    cancel: function () { }
+                }
+            });
+        }
+    </script>
+}

@@ -1,0 +1,98 @@
+﻿@model  DG.Web.Models.UserRegisterModel
+@using DG.Web.Models
+@{
+    ViewBag.Title = "User Details";
+}
+<head>
+    <style type="text/css">
+        body {
+            font-family: Arial;
+            font-size: 14px;
+            color: #000000 !important;
+            width: 100% !important;
+            margin: 0% !important;
+        }
+
+        #printAreaContent {
+            width: 96% !important;
+            padding: 0 !important;
+            margin: 0 2% !important;
+        }
+    </style>
+    <script type="text/javascript">
+        function printAreaFunc(obj) {
+            var printContents = document.getElementById(obj).innerHTML;
+            var originalContents = document.body.innerHTML;
+            document.body.style.fontSize = "11px";
+            document.body.innerHTML = printContents;
+            window.print();
+            document.body.style.fontSize = "";
+            document.body.innerHTML = originalContents;
+        }
+
+/**/</script>
+</head>
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box">
+                <div class="box-header with-border">
+                    <h3 class="box-title">User Details</h3>
+                    <div class="box-tools pull-right">
+                        <a href="@Url.Action("Edit", "User",new { id=Model.Id } )" class="btn btn-box-tool-custom" title="Edit"><i class="fa fa-pencil"></i></a>
+                        @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("User_Password_Reset"))
+                        {
+                            <a class="btn btn-box-tool-custom" onclick="reset_Password('@Model.Id','@Model.Name')" title="Reset Password"><i class="fa fa-undo"></i> </a>
+                        }
+                        <a href="@Url.Action("Print", new { id = Model.Id })" target="_blank" rel="noopener" class="btn btn-box-tool-custom" title="Print"><i class="fa fa-print"></i></a>
+                        <a href="@Url.Action("Index", "User")" class="btn btn-box-tool-custom" title="Index"><i class="fa fa-times"></i></a>
+                    </div>
+                </div>
+                <div class="box-body">
+                    <div class="row form-horizontal">
+                        <div class="col-md-12">
+                            <div id="printAreaContent">
+                                @Html.Partial("~/Views/User/_Print.cshtml", new UserRegisterModel(Model.Id))
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+@section scripts
+{
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jquery-confirm")
+    @Scripts.Render("~/bundles/AjaxCall")
+
+    <script type="text/javascript">
+            function reset_Password(id,name) {
+
+                $.confirm({
+                    title: '<i class="fa fa-check-circle" aria-hidden="true"> Confirmation</i>',
+                    content: 'Are you sure want to reset '+name+'\'s pasword ? New password will be <b>12345</b>',
+                    buttons: {
+                        confirm: {
+                            text: 'Confirm',
+                            btnClass: 'btn-blue',
+                            action: function () {
+                                var url = '@Url.Action("ResetPassword", "User")';
+                                var paramData = { id: id };
+                                ajaxCall(url, paramData, "renderResetPassword");
+                            }
+                        },
+                        cancel: {
+                            text: 'Cancel',
+                            action: function () {
+                            }
+                        }
+                    }
+                });
+            }
+
+    </script>
+}

@@ -1,0 +1,194 @@
+﻿
+@using PagedList.Mvc
+@model DG.Web.Models.UserSearchModel
+
+@{
+    ViewBag.Title = "Users";
+}
+
+<section class="content-header page-toolbar">
+    <h1>Users</h1>
+    <div class="page-toolbar-actions">
+        <a href="@Url.Action("Register", "User")" class="btn btn-success"><i class="fa fa-plus"></i> Add User</a>
+        <a href="@Url.Action("ExportUserExcelReport","User")" class="btn btn-default"><i class="fa fa-file-excel-o"></i> Export</a>
+    </div>
+</section>
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="box box-primary">
+                <div class="box-header with-border">
+                    <form action="@Url.Action("Index","User")" method="post" style="width: 325px;">
+                        <div class="input-group">
+                            @Html.TextBoxFor(model => model.SName, new { @class = "form-control", @placeholder = "Name or ShortName or UserName..." })
+                            <span class="input-group-btn">
+                                <button type="submit" name="search" id="search-btn" class="btn btn-flat">
+                                    <i class="fa fa-search"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </form>
+                </div>
+                <div class="box-body">
+                    <div class="row">
+                        @{
+                            foreach (var item in Model.UserPagedList)
+                            {
+                                var imgPath = string.IsNullOrEmpty(item.ImageFile) ? "~/Content/img/no-image.jpg" : "~/" + item.ImageFile;
+                                if (!File.Exists(Server.MapPath(imgPath)))
+                                {
+                                    imgPath = "~/Content/img/no-image.jpg";
+                                }
+                                <div class="col-md-3" style="padding-left: 5px; padding-right:5px;">
+                                    <!-- Profile Image -->
+                                    <div class="box">
+                                        <div class="box-body box-profile">
+                                            <img height="100" class="profile-user-img img-responsive img-circle" src="@Url.Content(imgPath)" alt="User profile picture">
+
+                                            <p class="profile-username text-center text-uppercase">@Html.DisplayFor(modelItem => item.Name)</p>
+                                            <p class="text-center text-uppercase">@Html.DisplayFor(modelItem => item.Designation.ConfigValue)</p>
+                                            <p class="text-center text-muted">@(item.Branch != null ? item.Branch.Name : "")</p>
+                                            <ul class="list-group list-group-unbordered">
+                                                <li class="list-group-item">
+                                                    <b>@Html.DisplayNameFor(model => model.UserPagedList.FirstOrDefault().UserName)</b> <a class="pull-right">@Html.DisplayFor(model => item.UserName)</a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>@Html.DisplayNameFor(model => model.UserPagedList.FirstOrDefault().ShortName)</b> <a class="pull-right">@Html.DisplayFor(model => item.ShortName)</a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b> @Html.DisplayNameFor(model => model.UserPagedList.FirstOrDefault().DepartmentId)</b> <a class="pull-right">@Html.DisplayFor(model => item.Department.ConfigValue)</a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>@Html.DisplayNameFor(model => model.UserPagedList.FirstOrDefault().MobileNumber)</b> <a class="pull-right">@Html.DisplayFor(model => item.MobileNumber)</a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>@Html.DisplayNameFor(model => model.UserPagedList.FirstOrDefault().Email)</b> <a class="pull-right">@Html.DisplayFor(model => item.Email)</a>
+                                                </li>
+                                                <li class="list-group-item">
+                                                    <b>@Html.DisplayNameFor(model => model.UserPagedList.FirstOrDefault().RoleId)</b> <a class="pull-right">@Html.DisplayFor(model => item.UserRole.RoleName)</a>
+                                                </li>
+                                            </ul>
+                                            <div class="hidden-sm hidden-xs action-buttons text-center">
+                                                @if (item.Status!=0)
+                                                {
+                                                    <a class="btn-info btn-sm fa fa-eye" href="@Url.Action("Details","User", new { id = item.Id })" target="_blank"> </a>
+                                                    <a class="btn-primary btn-sm fa fa-pencil" href="@Url.Action("Edit","User", new { id = item.Id })"> </a>
+                                                    <a class="btn-danger btn-sm fa fa-ban" onclick="inactive_row('@item.Id') " title="Inactive"> </a>
+                                                    @*<a class="btn-warning btn-sm fa fa-undo" onclick="reset_Password('@item.Id','@item.Name')" title="Reset Password"> </a>*@
+                                                }
+                                                else
+                                                {
+                                                    <a class="btn-success btn-sm fa fa-check-circle" onclick="active_row('@item.Id')" title="Active"> </a>
+                                                }
+                                            </div>
+                                        </div>
+                                        <!-- /.box-body -->
+                                    </div>
+                                </div>
+                            } }
+
+                    </div>
+
+                </div>
+                <div class="panel-footer">
+                    Page @(Model.UserPagedList.PageCount < Model.UserPagedList.PageNumber ? 0 : Model.UserPagedList.PageNumber) of @Model.UserPagedList.PageCount
+                    @Html.PagedListPager(Model.UserPagedList, Page => Url.Action("Index", "User", new RouteValueDictionary() { { "Page", Page }, { "PageSize", Model.PageSize }, { "SName", Model.SName } }))
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="dialog-confirm" class="hide">
+    <div class="space-6"></div>
+    <h4 class="bigger-110 bolder center grey">
+        <i class="ace-icon fa fa-hand-o-right blue bigger-120"></i>
+        Are you sure?
+    </h4>
+</div>
+
+@section scripts
+{
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/jquery-confirm")
+    @Scripts.Render("~/bundles/AjaxCall")
+
+    <script type="text/javascript">
+
+            function inactive_row(id) {
+
+                $.confirm({
+                    title: '<i class="fa fa-check-circle" aria-hidden="true"> Confirmation</i>',
+                    content: 'Are you sure want to inactive ?',
+                    buttons: {
+                        confirm: {
+                            text: 'Confirm',
+                            btnClass: 'btn-blue',
+                            action: function () {
+
+                                var url = '@Url.Action("Inactive", "User")';
+                                var paramData = { id: id };
+                                ajaxCall(url, paramData, "renderRemoveItem");
+                            }
+                        },
+                        cancel: {
+                            text: 'Cancel',
+                            action: function () {
+                            }
+                        }
+                    }
+                });
+            }
+
+
+            function active_row(id) {
+
+                $.confirm({
+                    title: '<i class="fa fa-check-circle" aria-hidden="true"> Confirmation</i>',
+                    content: 'Are you sure want to active ?',
+                    buttons: {
+                        confirm: {
+                            text: 'Confirm',
+                            btnClass: 'btn-blue',
+                            action: function () {
+
+                                var url = '@Url.Action("Active", "User")';
+                                var paramData = { id: id };
+                                ajaxCall(url, paramData, "renderRemoveItem");
+                            }
+                        },
+                        cancel: {
+                            text: 'Cancel',
+                            action: function () {
+                            }
+                        }
+                    }
+                });
+            }
+
+            function reset_Password(id,name) {
+
+                $.confirm({
+                    title: '<i class="fa fa-check-circle" aria-hidden="true"> Confirmation</i>',
+                    content: 'Are you sure want to reset '+name+'\'s pasword ?',
+                    buttons: {
+                        confirm: {
+                            text: 'Confirm',
+                            btnClass: 'btn-blue',
+                            action: function () {
+                                var url = '@Url.Action("ResetPassword", "User")';
+                                var paramData = { id: id };
+                                ajaxCall(url, paramData, "renderResetPassword");
+                            }
+                        },
+                        cancel: {
+                            text: 'Cancel',
+                            action: function () {
+                            }
+                        }
+                    }
+                });
+            }
+
+    </script>
+}

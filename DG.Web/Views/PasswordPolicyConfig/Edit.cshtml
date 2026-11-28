@@ -1,0 +1,188 @@
+﻿@model DG.Web.Models.PasswordPolicyConfigModel
+
+@{
+    ViewBag.Title = "Password Policy ";
+}
+<div class="breadcrumbs ace-save-state" id="breadcrumbs">
+    <ul class="breadcrumb">
+        <li>
+            <i class="ace-icon fa fa-home home-icon"></i>
+            <a href="@Url.Action("Index","Home")">Home</a>
+        </li>
+        <li>
+            <i class="ace-icon fa  fa-bar-chart-o"></i>
+            <a href="@Url.Action("Index","PasswordPolicyConfig")">Password Policy</a>
+        </li>
+
+        <li class="active">Edit</li>
+    </ul><!-- /.breadcrumb -->
+
+</div>
+<div class="page-content">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="widget-box">
+                <div class="widget-header">
+                    <h4 class="widget-title">Password Policy Config</h4>
+                </div>
+                @using (Html.BeginForm())
+                {
+                    int rowNo = 0;
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+                    <div class="widget-body">
+                        <div class="widget-main">
+                            <div class="row">
+                                @foreach (var passwordConfig in Model.PasswordPolicyConfigList)
+                                {
+                                    <div class="col-md-12">
+                                        <div class="widget-box">
+                                            <div class="widget-header">
+                                                <h4 class="widget-title">@Html.DisplayFor(modelItem => passwordConfig.UserType)</h4>
+                                                @Html.HiddenFor(model => model.PasswordPolicyConfigList[rowNo].Id)
+                                            </div>
+                                            <div class="widget-body">
+                                                <div class="widget-main">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].PasswordExpire, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-7">
+                                                                    @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].PasswordExpire, new { @class = "form-control input-sm", @autocomplete = "off" })
+
+                                                                    @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].PasswordExpire)
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].SessionOutTime, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-7">
+                                                                    @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].SessionOutTime, new { @class = "form-control input-sm", @required = "required", @Value = "20" })
+
+                                                                    @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].SessionOutTime)
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].MinLegth, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-7">
+                                                                    @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].MinLegth, new { @class = "form-control input-sm", @Value = "5", @required = "required" })
+
+                                                                    @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].MinLegth)
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].MaxLegth, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-7">
+                                                                    @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].MaxLegth, new { @class = "form-control input-sm", @Value = "7", @required = "required" })
+
+                                                                    @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].MaxLegth)
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].LockUnathorizeAccess, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-7">
+                                                                    @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].LockUnathorizeAccess, new { @class = "form-control input-sm", @Value = "7", @required = "required" })
+
+                                                                    @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].LockUnathorizeAccess)
+                                                                </div>
+                                                            </div>
+
+                                                        </div>
+                                                        <div class="col-md-6">
+
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].RequireLowerCase, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-5">
+                                                                    <div class="col-md-1">
+                                                                        @Html.EditorFor(model => model.PasswordPolicyConfigList[rowNo].RequireLowerCase, new { @class = "input-sm", @Value = passwordConfig.RequireLowerCase ? true : false })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].RequireLowerCase)
+                                                                    </div>
+                                                                    @{string str = passwordConfig.RequireLowerCase ? "" : "hidden";}
+                                                                    <div class="col-md-9 @str" id="InputField">
+                                                                        @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].MinLowerCase, new { @class = "form-control  input-sm", @required = "required" })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].MinLowerCase)
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].RequiredNumericChar, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-5">
+                                                                    <div class="col-md-1">
+                                                                        @Html.EditorFor(model => model.PasswordPolicyConfigList[rowNo].RequiredNumericChar, new { @type = "checkbox", @Value = passwordConfig.RequiredNumericChar ? true : false })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].RequiredNumericChar)
+                                                                    </div>
+                                                                    @{str = passwordConfig.RequiredNumericChar ? "" : "hidden";}
+                                                                    <div class="col-md-9 @str" id="InputField">
+                                                                        @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].MinNumber, new { @class = "form-control input-sm", @required = "required" })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].MinNumber)
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].RequireUpperCase, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-5">
+                                                                    <div class="col-md-1">
+                                                                        @Html.EditorFor(model => model.PasswordPolicyConfigList[rowNo].RequireUpperCase, new { @class = "input-sm", @Value = passwordConfig.RequireUpperCase ? true : false, @type = "checkbox" })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].RequireUpperCase)
+                                                                    </div>
+                                                                    @{str = passwordConfig.RequireUpperCase ? "" : "hidden";}
+                                                                    <div class="col-md-9 @str" id="InputField">
+                                                                        @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].MinUpperCase, new { @class = "form-control input-sm", @required = "required" })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].MinUpperCase)
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="form-group row">
+                                                                @Html.LabelFor(model => model.PasswordPolicyConfigList[rowNo].RequireSpecialChar, new { @class = "control-label col-md-5" })
+                                                                <div class="col-md-5">
+                                                                    <div class="col-md-1">
+                                                                        @Html.EditorFor(model => model.PasswordPolicyConfigList[rowNo].RequireSpecialChar, new { @class = "input-sm", @Value = passwordConfig.RequireSpecialChar ? true : false, @type = "checkbox" })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].RequireSpecialChar)
+                                                                    </div>
+                                                                    @{str= passwordConfig.RequireSpecialChar ? "" : "hidden";}
+                                                                    <div class="col-md-9 @str" id="InputField">
+                                                                        @Html.TextBoxFor(model => model.PasswordPolicyConfigList[rowNo].MinSpecialChar, new { @class = "form-control input-sm", @required = "required" })
+                                                                        @Html.ValidationMessageFor(model => model.PasswordPolicyConfigList[rowNo].MinSpecialChar)
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    rowNo++;
+                                }
+                            </div>
+                        </div>
+                        <div class="panel-footer">
+                            <a href="@Url.Action("Index", "PasswordPolicyConfig")" class="btn btn-danger btn-xs"><i class="fa fa-times-circle"></i> Cancel</a>
+                            <button id="submitBtn" type="submit" class="btn btn-success pull-right btn-xs"><i class="fa fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        $(document).ready(function () {
+            $(".check-box").each(function () {
+                $(this).on('change', function () {
+                    InputFieldShow(this);
+                });
+            });
+        }
+        );
+        function InputFieldShow(obj)
+        {
+            $(obj).is(':checked') ? $(obj).closest('div').parent('div').find("[Id='InputField']").attr('class', "col-md-9") : $(obj).closest('div').parent('div').find("[Id='InputField']").attr("class", "col-md-9 hidden");
+        }
+    </script>
+}

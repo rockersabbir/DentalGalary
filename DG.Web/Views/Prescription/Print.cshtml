@@ -1,0 +1,114 @@
+﻿@using System.Linq
+@model DG.Web.Models.PrescriptionModel
+@{
+    Layout = null;
+    var clinicName = Model.Branch != null && !string.IsNullOrEmpty(Model.Branch.Name)
+        ? Model.Branch.Name
+        : (Model.Clinic != null && !string.IsNullOrEmpty(Model.Clinic.Name) ? Model.Clinic.Name : ProjectGlobalProperties.ProjectTitle);
+    var clinicAddress = Model.Branch != null ? Model.Branch.Address : (Model.Clinic != null ? Model.Clinic.Address : "");
+    var clinicPhone = Model.Branch != null ? Model.Branch.Phone : (Model.Clinic != null ? Model.Clinic.Phone : "");
+    var medicines = Model.MedicineList != null ? Model.MedicineList.Where(x => !x.IsDeleted).OrderBy(x => x.DisplayOrder).ToList() : new System.Collections.Generic.List<DG.Entities.PrescriptionMedicine>();
+    var advices = Model.AdviceCollection != null ? Model.AdviceCollection.Where(x => !x.IsDeleted).OrderBy(x => x.DisplayOrder).ToList() : new System.Collections.Generic.List<DG.Entities.PrescriptionAdvice>();
+}
+@using DG.Web
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Prescription @Model.SerialNumber</title>
+    <style type="text/css">
+        @@page { size: A5; margin: 10mm; }
+        @@media print { .no-print { display: none !important; } }
+        body { font-family: Arial, Helvetica, sans-serif; font-size: 12px; color: #000; margin: 8px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 4px 6px; vertical-align: top; }
+        .header-name { font-size: 18px; font-weight: bold; }
+        .header-sub { font-size: 11px; }
+        .rx { font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+        .section { margin-top: 10px; }
+        .logo { max-height: 50px; }
+        .no-border td { border: none; }
+        .line { border-bottom: 1px solid #333; }
+        .dose { font-weight: bold; letter-spacing: 1px; }
+    </style>
+    <script type="text/javascript">
+        function printpost() { window.print(); }
+    </script>
+</head>
+<body>
+    <div class="no-print" style="margin-bottom:10px;">
+        <button type="button" onclick="printpost()">Print</button>
+        <a href="@Url.Action("Index")">Back</a>
+    </div>
+    <script type="text/javascript">
+        window.addEventListener('load', function () { setTimeout(printpost, 400); });
+    </script>
+    <table class="no-border">
+        <tr>
+            <td width="20%"><img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" class="logo" alt="Code Creation" /></td>
+            <td style="text-align:center;">
+                <div class="header-name">@clinicName</div>
+                <div class="header-sub">@clinicAddress</div>
+                <div class="header-sub">@clinicPhone</div>
+            </td>
+            <td width="20%" style="text-align:right;">@Model.SerialNumber</td>
+        </tr>
+    </table>
+    <hr />
+    <table class="no-border">
+        <tr>
+            <td><strong>Patient:</strong> @(Model.Patient != null ? Model.Patient.Name : "")</td>
+            <td><strong>Age/Sex:</strong> @(Model.Patient != null ? Model.Patient.Age + " / " + Model.Patient.Gender : "")</td>
+            <td><strong>Date:</strong> @Model.PrescriptionDate.ToString("dd-MMM-yyyy")</td>
+        </tr>
+        <tr>
+            <td colspan="3"><strong>Contact:</strong> @(Model.Patient != null ? Model.Patient.ContactNumber : "")</td>
+        </tr>
+    </table>
+    <div class="section">
+        <div class="rx">Rx</div>
+        <table>
+            <thead>
+                <tr>
+                    <th align="left">Medicine</th>
+                    <th>Morning + Noon + Night</th>
+                    <th>Days</th>
+                    <th align="left">When</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var med in medicines)
+                {
+                    <tr>
+                        <td>
+                            @med.MedicineNameSnapshot
+                            @if (!string.IsNullOrEmpty(med.StrengthSnapshot))
+                            {
+                                <span> @med.StrengthSnapshot</span>
+                            }
+                        </td>
+                        <td class="dose" align="center">@med.DoseText</td>
+                        <td align="center">@med.DurationDays</td>
+                        <td>@med.Instruction</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    @if (advices.Any() || !string.IsNullOrEmpty(Model.Notes))
+    {
+        <div class="section">
+            <strong>Advice</strong>
+            <ul>
+                @foreach (var advice in advices)
+                {
+                    <li>@advice.AdviceTextSnapshot</li>
+                }
+                @if (!string.IsNullOrEmpty(Model.Notes))
+                {
+                    <li>@Model.Notes</li>
+                }
+            </ul>
+        </div>
+    }
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿@model DG.Web.Models.UserRegisterModel
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User @Model.Name</title>
+    <style type="text/css">
+        @@media print { .no-print { display: none !important; } }
+        body { font-family: Arial; font-size: 11px; color: #000; margin: 8px; }
+    </style>
+    <script type="text/javascript">
+        function printpost() { window.print(); }
+        window.addEventListener('load', function () { setTimeout(printpost, 400); });
+    </script>
+</head>
+<body>
+    <div class="no-print" style="margin-bottom:10px;">
+        <button type="button" onclick="printpost()">Print</button>
+        <a href="@Url.Action("Details", new { id = Model.Id })">Back</a>
+    </div>
+    @Html.Partial("_Print", Model)
+</body>
+</html>

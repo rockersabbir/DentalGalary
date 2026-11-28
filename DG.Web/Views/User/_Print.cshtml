@@ -1,0 +1,302 @@
+﻿@model  DG.Web.Models.UserRegisterModel
+@using DG.Common
+
+<style>
+    @@page {
+        size: A4 portrait;
+        -webkit-print-color-adjust: exact;
+    }
+    /*body {
+        font-family: Arial;
+        font-size: 11px;
+        color: #000000 !important;
+        width: 98% !important;
+        padding: 0 !important;
+        margin: 0 1% !important;
+    }*/
+
+    .mainContainer {
+        width: 100%;
+    }
+
+    .mainContent {
+        width: 50%;
+    }
+
+    .mainHeading {
+        font-family: Arial;
+        text-align: center;
+        font-size: 14px;
+        width: 100% !important;
+    }
+
+    .subHeading {
+        font-size: 13px;
+        padding: 3px 0px;
+        /*width: 365px;*/
+        font-weight: bold;
+    }
+
+    .mainFooter {
+        width: 100% !important;
+        display: inline-block;
+        position: fixed;
+        left: 0;
+        bottom: 0;
+        right: 0;
+        font-size: 12px;
+    }
+
+    .title {
+        padding: 0;
+        margin: 0;
+        font-size: 17px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .tdLabel {
+        font-weight: bold;
+        width: 30%;
+        float: left;
+    }
+
+    .tdFullLabel {
+        font-weight: bold;
+        width: 15%;
+        float: left;
+    }
+
+    .tableTrHead {
+        background-color: #DCDCDC;
+        font-weight: bold;
+        border: 1px solid #e9e9e9;
+    }
+
+    .tableTrBody {
+        background-color: #F7F7DE;
+        border: 1px solid #e9e9e9;
+    }
+
+    .tableTrFoot {
+        background-color: #F5F5F5;
+        font-weight: bold;
+        border: 1px solid #e9e9e9;
+        text-align: right;
+    }
+
+    .tableData {
+        margin-top: 5px;
+        margin-bottom: 5px;
+    }
+</style>
+
+@* Simple Data *@
+<div class="simpleDataPanel mainContainer">
+    <table class="mainContainer" bordercolorlight="#333333" cellspacing="0" cellpadding="0">
+        <tr>
+            <td style="padding:0; margin:0; width:50%">
+                <span class="title">
+                    @Html.DisplayFor(model => model.Name)<br />
+                    @Html.DisplayFor(model => model.MobileNumber)<br />
+                    @(Model.Email)<br />
+                </span>
+            </td>
+            <td style="width:40%"></td>
+            <td style="padding:0; margin:0; width:10%">
+                @{string imgFile = !string.IsNullOrEmpty(Model.ImageFile) ? "~" + Model.ImageFile : "~/Content/img/no-image.jpg"; }
+                <img src="@Url.Content(imgFile)" width="115" height="125" alt="User Image" />
+            </td>
+        </tr>
+    </table>
+    <hr style="margin: 10px 0 !important; border-color: #e9e9e9;" />
+    <table class="mainContainer" bordercolorlight="#333333" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.ShortName)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.ShortName)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.UserName)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.UserName)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.FatherName)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.FatherName)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.RoleId)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.UserRole.RoleName)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.MotherName)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.MotherName)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.DepartmentId)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.Department.ConfigValue)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.SpouseName)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.SpouseName)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.DesignationId)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.Designation.ConfigValue)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.BirthDate)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.BirthDate)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.JoiningDate)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.JoiningDate)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.Gender)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.Gender)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.EmployeeType)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.EmployeeType)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.NidNo)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.NidNo)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.CardNo)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.CardNo)
+                    </span>
+                </p>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.Status)</span>
+                    <span>
+                        : @Enum.GetName(typeof(EnumActiveDactiveStatus), Model.Status)
+                    </span>
+                </p>
+            </td>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdLabel">@Html.DisplayNameFor(model => model.SuperVisorId)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.SuperVisor.Name)
+                    </span>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <table class="mainContainer" bordercolorlight="#333333" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdFullLabel">@Html.DisplayNameFor(model => model.PresentAddress)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.PresentAddress)
+                    </span>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <table class="mainContainer" bordercolorlight="#333333" cellspacing="0" cellpadding="0">
+        <tr>
+            <td valign="top" class="mainContent">
+                <p class="tableData">
+                    <span class="tdFullLabel">@Html.DisplayNameFor(model => model.PermanentAddress)</span>
+                    <span>
+                        : @Html.DisplayFor(model => model.PermanentAddress)
+                    </span>
+                </p>
+            </td>
+        </tr>
+    </table>
+    <table style="margin-top:20px;" class="mainContainer" bordercolorlight="#333333" cellspacing="0" cellpadding="0">
+        @*<tr>
+                <td style="float:left;font-family: Arial; font-size: 15px; margin-right: 30px;">
+                    <br /><br /><br />
+                    <img src="@(Model.UserSignature??"")" width="165" height="65" alt="Signature" /><br />
+                    <span style='font-size:12px'>
+                        @string.Format("{0:dd-MMM-yyyy hh:mm tt}", DateTime.Now)
+                    </span><br />
+                    ---------------------------<br />
+                    Signature & Date
+                </td>
+            </tr>*@
+        <tr>
+            <td>
+                <br />
+                <span style="color:red;font-size:12px;font-weight:bold;">NB:- This is system generated.</span>
+            </td>
+        </tr>
+    </table>
+</div>

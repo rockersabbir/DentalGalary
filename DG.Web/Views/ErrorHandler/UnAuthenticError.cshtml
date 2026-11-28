@@ -1,0 +1,30 @@
+﻿
+@{
+
+    ViewBag.Title = "401 Error";
+}
+<section class="content">
+    <div class="error-page">
+        <h2 class="headline text-yellow"> 401</h2>
+        <div class="error-content">
+            <h3><i class="fa fa-warning text-yellow"></i> Access denied.</h3>
+            <p>
+                You are not authorized to access this resource. Full authentication is required to access this resource.
+
+                Please contact Admin
+            </p>
+            <form class="search-form">
+                <div class="col-md-6">
+                    <button class="btn btn-info btn-block btn-lg" onClick="document.location.href = '@Url.Action("Index","Home")'">Back to dashboard</button>
+                </div>
+                <div class="col-md-6">
+                    <button class="btn btn-primary btn-block btn-lg" onClick="history.back();">Previous page</button>
+                </div>
+                <!-- /.input-group -->
+            </form>
+        </div>
+        <!-- /.error-content -->
+    </div>
+    <!-- /.error-page -->
+</section>
+

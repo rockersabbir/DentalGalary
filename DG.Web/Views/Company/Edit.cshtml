@@ -1,0 +1,79 @@
+﻿@model DG.Web.Models.CompanyModel
+@{
+    ViewBag.Title = "Edit";
+}
+
+<section class="content">
+    <div class="row">
+        <div class="col-md-12">
+            @using (Html.BeginForm("Edit", "Company", FormMethod.Post, new { @class = "form-horizontal" }))
+            {
+
+                @Html.AntiForgeryToken()
+                @Html.ValidationSummary(true)
+                @Html.HiddenFor(model => model.Id)
+                
+                <div class="box box-primary">
+                    <div class="box-header with-border">
+                        <h3 class="box-title">Company Edit</h3>
+                        <div class="box-tools pull-right">
+                            <a href="@Url.Action("Details", "Company")" class="btn btn-box-tool-custom" ><i class="fa fa-times"></i></a>
+                        </div>
+                    </div>
+                    <div class="box-body">
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Name, new { @class = "col-sm-3 control-label text-left"})
+                                    <div class="col-sm-6">
+                                        @Html.TextBoxFor(model => model.Name, new { @class = "form-control input-sm" })
+                                        @Html.ValidationMessageFor(model => model.Name)
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Address, new { @class = "col-sm-3 control-label text-left"})
+                                    <div class="col-sm-6">
+                                        @Html.TextBoxFor(model => model.Address, new { @class = "form-control input-sm" })
+                                        @Html.ValidationMessageFor(model => model.Address)
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Phone, new { @class ="col-sm-3 control-label text-left" })
+                                    <div class="col-sm-6">
+                                        @Html.TextBoxFor(model => model.Phone, new { @class = "form-control input-sm" })
+                                        @Html.ValidationMessageFor(model => model.Phone)
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Email, new { @class ="col-sm-3 control-label text-left" })
+                                    <div class="col-sm-6">
+                                        @Html.TextBoxFor(model => model.Email, new { @class = "form-control input-sm" })
+                                        @Html.ValidationMessageFor(model => model.Email)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="box-footer">
+                        <div class="col-md-12">
+                            <a href="@Url.Action("Details", "Company")" class="btn btn-danger btn-sm"><i class="fa fa-times-circle"></i>Cancel</a>
+                            <button type="submit" class="btn btn-success pull-right btn-sm "> <i class="fa fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/bundles/AjaxCall")
+    <script>$('.datepicker').datepicker({
+            autoclose: true,
+            format: 'dd-M-yyyy'
+        })</script>
+}
+
