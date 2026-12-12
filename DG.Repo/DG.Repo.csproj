@@ -108,6 +108,8 @@
     <Compile Include="UserRoleRepository.cs" />
     <Compile Include="UserRoleUnitOfWork.cs" />
     <Compile Include="UserUnitOfWork.cs" />
+    <Compile Include="WebsiteInquiryRepository.cs" />
+    <Compile Include="WebsiteInquiryUnitOfWork.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\DG.Common\DG.Common.csproj">
@@ -152,13 +154,20 @@
     <EmbeddedResource Include="Migrations\202611281800000_SyncCurrentModel.resx">
       <DependentUpon>202611281800000_SyncCurrentModel.cs</DependentUpon>
     </EmbeddedResource>
+    <Compile Include="Migrations\202612121400000_AddWebsiteInquiries.cs" />
+    <Compile Include="Migrations\202612121400000_AddWebsiteInquiries.Designer.cs">
+      <DependentUpon>202612121400000_AddWebsiteInquiries.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="Migrations\202612121400000_AddWebsiteInquiries.resx">
+      <DependentUpon>202612121400000_AddWebsiteInquiries.cs</DependentUpon>
+    </EmbeddedResource>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <PropertyGroup>
     <PostBuildEvent>
     if not exist "$(TargetDir)x86" md "$(TargetDir)x86"
-    xcopy /s /y "$(SolutionDir)packages\Microsoft.SqlServer.Compact.4.0.8876.1\NativeBinaries\x86\*.*" "$(TargetDir)x86"
+    xcopy /s /y "$(ProjectDir)..\packages\Microsoft.SqlServer.Compact.4.0.8876.1\NativeBinaries\x86\*.*" "$(TargetDir)x86"
     if not exist "$(TargetDir)amd64" md "$(TargetDir)amd64"
-    xcopy /s /y "$(SolutionDir)packages\Microsoft.SqlServer.Compact.4.0.8876.1\NativeBinaries\amd64\*.*" "$(TargetDir)amd64"</PostBuildEvent>
+    xcopy /s /y "$(ProjectDir)..\packages\Microsoft.SqlServer.Compact.4.0.8876.1\NativeBinaries\amd64\*.*" "$(TargetDir)amd64"</PostBuildEvent>
   </PropertyGroup>
 </Project>

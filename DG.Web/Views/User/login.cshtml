@@ -25,7 +25,7 @@
             <div class="dental-login-brand">
                 <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" alt="Code Creation" />
                 <h3>@ProjectGlobalProperties.CopyRightName</h3>
-                <p>Dental Clinic — Sign in to manage patients and treatments</p>
+                <p>Dental Clinic - Sign in to manage patients and treatments</p>
             </div>
             @using (Html.BeginForm("Login", "User", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
             {
@@ -42,6 +42,7 @@
                     @Html.ValidationMessageFor(model => model.Password)
                 </div>
                 <button type="submit" class="btn btn-primary btn-block"><i class="fa fa-sign-in"></i> Sign in</button>
+                <p class="text-center" style="margin-top:16px"><a href="@Url.Action("Index", "Website")">Back to clinic website</a></p>
             }
         </div>
     </div>
