@@ -1,0 +1,86 @@
+@model DG.Web.Models.WebsiteModel
+@{
+    ViewBag.Title = "Contact";
+    ViewBag.Nav = "contact";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<div class="page-hero">
+    <div class="container">
+        <div class="kicker">Appointments</div>
+        <h1>Contact us</h1>
+        <p class="muted">Call, visit, or send a request. We confirm your slot by phone.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5">
+                <div class="media-frame">
+                    <img src="@Url.Content("~/Content/img/clinic/clinic-reception.jpg")" alt="Visit @Model.ClinicName" />
+                </div>
+                <div class="contact-card">
+                    <h3>Clinic details</h3>
+                    @if (!string.IsNullOrWhiteSpace(Model.Address))
+                    {
+                        <div class="info-row"><i class="fa fa-map-marker"></i><div>@Model.Address</div></div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                    {
+                        <div class="info-row"><i class="fa fa-phone"></i><div><a href="tel:@Model.Phone">@Model.Phone</a></div></div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Email))
+                    {
+                        <div class="info-row"><i class="fa fa-envelope"></i><div>@Model.Email</div></div>
+                    }
+                    <div class="info-row"><i class="fa fa-clock-o"></i><div>Sat-Thu 9:00 AM - 8:00 PM<br />Friday closed</div></div>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="form-card">
+                    <h3>Request an appointment</h3>
+                    @if (TempData["InquirySent"] != null)
+                    {
+                        <div class="alert alert-ok">Thank you. We have your request and will call you soon.</div>
+                    }
+                    @using (Html.BeginForm("Contact", "Website", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Inquiry.Name)
+                            @Html.TextBoxFor(m => m.Inquiry.Name, new { @class = "form-control", placeholder = "Full name" })
+                            @Html.ValidationMessageFor(m => m.Inquiry.Name, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Inquiry.Phone)
+                                    @Html.TextBoxFor(m => m.Inquiry.Phone, new { @class = "form-control", placeholder = "01XXXXXXXXX" })
+                                    @Html.ValidationMessageFor(m => m.Inquiry.Phone, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    @Html.LabelFor(m => m.Inquiry.Email)
+                                    @Html.TextBoxFor(m => m.Inquiry.Email, new { @class = "form-control", placeholder = "Optional" })
+                                    @Html.ValidationMessageFor(m => m.Inquiry.Email, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Inquiry.PreferredDate)
+                            @Html.TextBoxFor(m => m.Inquiry.PreferredDate, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(m => m.Inquiry.Message)
+                            @Html.TextAreaFor(m => m.Inquiry.Message, 4, 20, new { @class = "form-control", placeholder = "Pain, check-up, child visit..." })
+                        </div>
+                        <button type="submit" class="btn btn-clinic">Send request</button>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

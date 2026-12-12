@@ -44,6 +44,7 @@ namespace DG.Repo
         public DbSet<Prescription> Prescriptions { get; set; }
         public DbSet<PrescriptionMedicine> PrescriptionMedicines { get; set; }
         public DbSet<PrescriptionAdvice> PrescriptionAdvices { get; set; }
+        public DbSet<WebsiteInquiry> WebsiteInquiries { get; set; }
 
         public int SaveChanges(string occurrenceUserId)
 

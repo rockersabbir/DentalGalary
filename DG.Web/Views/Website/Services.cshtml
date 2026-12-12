@@ -1,0 +1,65 @@
+@model DG.Web.Models.WebsiteModel
+@{
+    ViewBag.Title = "Services";
+    ViewBag.Nav = "services";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<div class="page-hero">
+    <div class="container">
+        <div class="kicker">Treatments</div>
+        <h1>Dental services</h1>
+        <p class="muted">Care we provide at @Model.ClinicName - confirmed after we see you.</p>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="row card-grid">
+            <div class="col-sm-6 col-md-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-checkup.jpg")" alt="Check-up and cleaning" />
+                    <h3>Check-up &amp; cleaning</h3>
+                    <p>Exam, scaling and simple advice to keep gums and enamel well.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-smile.jpg")" alt="Fillings" />
+                    <h3>Fillings</h3>
+                    <p>Tooth-coloured restorations for cavities, chips and worn edges.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-room.jpg")" alt="Root canal" />
+                    <h3>Root canal</h3>
+                    <p>Settle infection and keep the tooth whenever we reasonably can.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-room.jpg")" alt="Extraction" />
+                    <h3>Extraction</h3>
+                    <p>Simple and surgical removal, including wisdom-tooth assessment.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-smile.jpg")" alt="Crowns and bridges" />
+                    <h3>Crowns &amp; bridges</h3>
+                    <p>Rebuild broken or missing teeth so chewing and smiling feel natural.</p>
+                </div>
+            </div>
+            <div class="col-sm-6 col-md-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-kids.jpg")" alt="Children's dentistry" />
+                    <h3>Children's dentistry</h3>
+                    <p>Gentle first visits, fluoride care, and treatment paced for kids.</p>
+                </div>
+            </div>
+        </div>
+        <p class="muted">Your dentist confirms the right option after examining you.</p>
+        <a class="btn btn-clinic" href="@Url.Action("Contact", "Website")">Book a consultation</a>
+    </div>
+</section>

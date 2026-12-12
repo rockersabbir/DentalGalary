@@ -1,7 +1,107 @@
-﻿
+﻿@model DG.Web.Models.WebsiteModel
 @{
-    ViewBag.Title = "_WebLayout";
+    var clinic = Model != null ? Model.ClinicName : ProjectGlobalProperties.ProjectTitle;
 }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(ViewBag.Title != null ? ViewBag.Title + " | " : "")@clinic</title>
+    <meta name="description" content="@clinic - family dental care, check-ups, fillings, root canal and smile design." />
+    <link rel="icon" href="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" type="image/jpeg" />
+    <link rel="stylesheet" href="~/Plugins/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/font-awesome.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Manrope:wght@400;600;700;800&amp;display=swap" />
+    <link rel="stylesheet" href="~/Content/clinic-site.css" />
+</head>
+<body class="clinic-site">
+    <div class="site-topbar">
+        <div class="container">
+            <div>
+                @if (!string.IsNullOrWhiteSpace(Model != null ? Model.Phone : null))
+                {
+                    <span><i class="fa fa-phone"></i> <a href="tel:@Model.Phone">@Model.Phone</a></span>
+                }
+                @if (!string.IsNullOrWhiteSpace(Model != null ? Model.Address : null))
+                {
+                    <span><i class="fa fa-map-marker"></i> @Model.Address</span>
+                }
+            </div>
+            <div>Sat-Thu, 9:00 AM - 8:00 PM</div>
+        </div>
+    </div>
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <a class="site-brand" href="@Url.Action("Index", "Website")">
+                <img src="@Url.Content("~/Content/img/Code Creation Logo Dp 012.jpg")" alt="@clinic" />
+                <span>
+                    <strong>@clinic</strong>
+                    <small>Dental studio</small>
+                </span>
+            </a>
+            <button type="button" class="nav-toggle" data-toggle="collapse" data-target="#siteNav" aria-label="Menu">
+                <i class="fa fa-bars"></i>
+            </button>
+            <nav id="siteNav" class="site-nav collapse">
+                <a href="@Url.Action("Index", "Website")" class="@(ViewBag.Nav == "home" ? "active" : "")">Home</a>
+                <a href="@Url.Action("About", "Website")" class="@(ViewBag.Nav == "about" ? "active" : "")">About</a>
+                <a href="@Url.Action("Services", "Website")" class="@(ViewBag.Nav == "services" ? "active" : "")">Services</a>
+                <a href="@Url.Action("Contact", "Website")" class="@(ViewBag.Nav == "contact" ? "active" : "")">Contact</a>
+                <a class="btn-staff" href="@Url.Action("Login", "User")">Staff login</a>
+            </nav>
+        </div>
+    </header>
 
-<h2>_WebLayout</h2>
+    @RenderBody()
 
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-4">
+                    <h4>@clinic</h4>
+                    <p>Calm rooms, clear plans, and dentistry that feels considered - not rushed.</p>
+                </div>
+                <div class="col-sm-4">
+                    <h4>Visit</h4>
+                    @if (!string.IsNullOrWhiteSpace(Model != null ? Model.Address : null))
+                    {
+                        <p>@Model.Address</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model != null ? Model.Phone : null))
+                    {
+                        <p><a href="tel:@Model.Phone">@Model.Phone</a></p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model != null ? Model.Email : null))
+                    {
+                        <p>@Model.Email</p>
+                    }
+                </div>
+                <div class="col-sm-4">
+                    <h4>Hours</h4>
+                    <p>Saturday - Thursday<br />9:00 AM - 8:00 PM</p>
+                    <p>Friday closed</p>
+                    <a href="@Url.Action("Contact", "Website")">Request an appointment</a>
+                </div>
+            </div>
+            <div class="copy">
+                &copy; @DateTime.Now.Year @clinic. This public site never shows patient records.
+            </div>
+        </div>
+    </footer>
+    <script src="~/Plugins/jquery/dist/jquery.min.js"></script>
+    <script src="~/Plugins/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script>
+        (function () {
+            var header = document.getElementById('siteHeader');
+            if (!header) return;
+            var onScroll = function () { header.classList.toggle('is-stuck', window.scrollY > 8); };
+            onScroll();
+            window.addEventListener('scroll', onScroll, { passive: true });
+        })();
+    </script>
+</body>
+</html>

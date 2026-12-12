@@ -1,0 +1,57 @@
+@model DG.Web.Models.WebsiteModel
+@{
+    ViewBag.Title = "About";
+    ViewBag.Nav = "about";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<div class="page-hero">
+    <div class="container">
+        <div class="kicker">Our clinic</div>
+        <h1>About @Model.ClinicName</h1>
+        <p class="muted">Honest advice, unhurried visits, and dentistry for the whole family.</p>
+    </div>
+</div>
+<img class="page-hero-photo" src="@Url.Content("~/Content/img/clinic/clinic-reception.jpg")" alt="Reception at @Model.ClinicName" />
+
+<section class="section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-7">
+                <div class="form-card">
+                    <h2 style="font-family:Fraunces,Georgia,serif;margin-top:0">Who we are</h2>
+                    <p>
+                        @Model.ClinicName is a neighbourhood practice for general and restorative care.
+                        Treatments, prescriptions and follow-up live in our clinic system - never on this public website.
+                    </p>
+                    <p>
+                        We explain options before we start, keep waiting times short, and welcome first visits as warmly as long-term patients.
+                    </p>
+                    <ul class="checklist">
+                        <li>A full check-up and a clear written plan</li>
+                        <li>X-rays and photos only when they help</li>
+                        <li>Prescriptions after treatment when you need them</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-5">
+                <div class="contact-card">
+                    <h3>Visit us</h3>
+                    @if (!string.IsNullOrWhiteSpace(Model.Address))
+                    {
+                        <div class="info-row"><i class="fa fa-map-marker"></i><div>@Model.Address</div></div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                    {
+                        <div class="info-row"><i class="fa fa-phone"></i><div><a href="tel:@Model.Phone">@Model.Phone</a></div></div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.Email))
+                    {
+                        <div class="info-row"><i class="fa fa-envelope"></i><div>@Model.Email</div></div>
+                    }
+                    <p class="muted" style="margin-top:16px">Staff sign in separately. The public site never shows medical data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

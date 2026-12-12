@@ -4,6 +4,14 @@
             <i class="fa fa-dashboard"></i> <span>Dashboard</span>
         </a>
     </li>
+    @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Configuration") || User.IsInRole("Dental_Patient_Operation"))
+    {
+        <li>
+            <a href="@Url.Action("Inquiries", "Website")">
+                <i class="fa fa-envelope-o"></i> <span>Website inquiries</span>
+            </a>
+        </li>
+    }
 
     @if (User.IsInRole("Global_SupAdmin") || User.IsInRole("Dental_Configuration") || User.IsInRole("Dental_Patient_Operation"))
     {

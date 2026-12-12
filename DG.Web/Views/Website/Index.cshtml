@@ -1,0 +1,122 @@
+@model DG.Web.Models.WebsiteModel
+@{
+    ViewBag.Title = "Home";
+    ViewBag.Nav = "home";
+    Layout = "~/Views/Shared/_WebLayout.cshtml";
+}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-grid">
+            <div>
+                <div class="kicker">Family dental care</div>
+                <h1>A quieter way to look after your smile.</h1>
+                <p class="lead">@Model.Tagline. Check-ups, pain relief and restorations at @Model.ClinicName - explained in plain language before we start.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-cream" href="@Url.Action("Contact", "Website")">Book a visit</a>
+                    <a class="btn btn-ghost" href="@Url.Action("Services", "Website")">Explore treatments</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="@Url.Content("~/Content/img/clinic/clinic-room.jpg")" alt="Treatment room at @Model.ClinicName" />
+                <div class="hero-panel">
+                    <h3>Today at the clinic</h3>
+                    <div class="hero-stat"><span>Open</span><strong>Sat-Thu, 9am-8pm</strong></div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Phone))
+                    {
+                        <div class="hero-stat"><span>Call</span><strong>@Model.Phone</strong></div>
+                    }
+                    <div class="hero-stat"><span>Next step</span><strong>Request a time online</strong></div>
+                    <div style="margin-top:18px">
+                        <a class="btn btn-clinic" href="@Url.Action("Contact", "Website")">Request appointment</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="stats">
+        <div class="stat"><b>1:1</b><span>Time with your dentist, not a queue</span></div>
+        <div class="stat"><b>All ages</b><span>Children, adults and family visits</span></div>
+        <div class="stat"><b>Private</b><span>Records stay in the clinic software</span></div>
+    </div>
+</div>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div class="kicker">Inside the clinic</div>
+            <h2>What a visit looks like.</h2>
+            <p class="muted">A calm chair, a clear exam, and time to ask questions - not a crowded waiting hall.</p>
+        </div>
+        <div class="photo-strip">
+            <img src="@Url.Content("~/Content/img/clinic/clinic-checkup.jpg")" alt="Dental check-up" />
+            <img src="@Url.Content("~/Content/img/clinic/clinic-kids.jpg")" alt="Children's dentistry" />
+            <img src="@Url.Content("~/Content/img/clinic/clinic-smile.jpg")" alt="Healthy smile" />
+        </div>
+        <div class="row card-grid">
+            <div class="col-sm-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-checkup.jpg")" alt="Pain relief and check-up" />
+                    <h3>Relief, first</h3>
+                    <p>Toothache, swelling or a broken tooth - we start with comfort, then the long-term plan.</p>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-kids.jpg")" alt="Family dentistry" />
+                    <h3>Everyday dentistry</h3>
+                    <p>Check-ups, cleaning, fillings and children's visits under one calm roof.</p>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="feature has-photo">
+                    <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-room.jpg")" alt="Treatment room" />
+                    <h3>A softer room</h3>
+                    <p>Quiet chairs, sterile setup, and digital notes so you are never repeating yourself.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@if (Model.Clinics != null && Model.Clinics.Count > 0)
+{
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <div class="section-head">
+                <div class="kicker">Locations</div>
+                <h2>Find @Model.ClinicName</h2>
+            </div>
+            <div class="row">
+                @foreach (var clinic in Model.Clinics)
+                {
+                    <div class="col-sm-4">
+                        <div class="clinic-card">
+                            <img class="feature-photo" src="@Url.Content("~/Content/img/clinic/clinic-reception.jpg")" alt="@clinic.Name" style="border-radius:14px;height:140px;margin-bottom:14px;" />
+                            <h3>@clinic.Name</h3>
+                            @if (!string.IsNullOrWhiteSpace(clinic.Address))
+                            {
+                                <p>@clinic.Address</p>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(clinic.Phone))
+                            {
+                                <p style="margin-top:8px"><a href="tel:@clinic.Phone">@clinic.Phone</a></p>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<section class="cta-band">
+    <div class="container">
+        <h2>Ready when you are.</h2>
+        <p>Send a request. We call back to lock a time that works.</p>
+        <a class="btn" href="@Url.Action("Contact", "Website")">Book an appointment</a>
+    </div>
+</section>

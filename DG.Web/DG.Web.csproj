@@ -212,6 +212,7 @@
     <Compile Include="Controllers\AdviceConfigurationController.cs" />
     <Compile Include="Controllers\PrescriptionController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\WebsiteController.cs" />
     <Compile Include="Controllers\PasswordPolicyConfigController.cs" />
     <Compile Include="Controllers\UserController.cs" />
     <Compile Include="CustomActionFilter.cs" />
@@ -245,6 +246,7 @@
     <Compile Include="Models\UserModel.cs" />
     <Compile Include="Models\UserRegisterModel.cs" />
     <Compile Include="Models\UserRoleModel.cs" />
+    <Compile Include="Models\WebsiteModel.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -1295,6 +1297,8 @@
     <Content Include="Plugins\jquery-ui\ui\.jshintrc" />
     <Content Include="ConnectionStrings.config" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile1.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile2.pubxml" />
     <Content Include="Views\User\Details.cshtml" />
     <Content Include="Views\User\_Print.cshtml" />
     <Content Include="Views\User\Print.cshtml" />
@@ -1342,6 +1346,17 @@
     <Content Include="Views\DentalPatientOperation\Print.cshtml" />
     <Content Include="Views\DentalPatientOperation\_OperationForm.cshtml" />
     <Content Include="Views\Shared\_WebLayout.cshtml" />
+    <Content Include="Views\Website\Index.cshtml" />
+    <Content Include="Views\Website\About.cshtml" />
+    <Content Include="Views\Website\Services.cshtml" />
+    <Content Include="Views\Website\Contact.cshtml" />
+    <Content Include="Views\Website\Inquiries.cshtml" />
+    <Content Include="Content\clinic-site.css" />
+    <Content Include="Content\img\clinic\clinic-room.jpg" />
+    <Content Include="Content\img\clinic\clinic-checkup.jpg" />
+    <Content Include="Content\img\clinic\clinic-kids.jpg" />
+    <Content Include="Content\img\clinic\clinic-reception.jpg" />
+    <Content Include="Content\img\clinic\clinic-smile.jpg" />
     <None Include="_bin_deployableAssemblies\x86\sqlcese40.dll" />
     <None Include="_bin_deployableAssemblies\x86\sqlceqp40.dll" />
     <None Include="_bin_deployableAssemblies\x86\sqlceme40.dll" />
